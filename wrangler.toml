@@ -1,21 +1,21 @@
-# Cloudflare Worker that serves https://www.joemarmaribujoc.com/ui/
+# Cloudflare Worker that serves https://www.joemarmaribujoc.com/prod/
 # (and the www host) from this repository.
 #
-# The site files live at the repo root. worker.js strips the /ui prefix before
+# The site files live at the repo root. worker.js strips the /prod prefix before
 # handing the request to the assets binding, so the same files that GitHub shows
-# at the root are the ones served under /ui/. The apex site is a separate Worker
-# ("design"); this one only matches /ui*.
+# at the root are the ones served under /prod/. The apex site is a separate Worker
+# ("design"), and /ui is served by the "ui-site" Worker; this one only matches /prod*.
 #
 # Note: `routes` must stay above the [assets] table so it is read as a
 # top-level Worker setting, not as an assets field.
 
-name = "ui-site"
+name = "prod-site"
 main = "worker.js"
 compatibility_date = "2026-12-08"
 
 routes = [
-  { pattern = "joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" },
-  { pattern = "www.joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" }
+  { pattern = "joemarmaribujoc.com/prod*", zone_name = "joemarmaribujoc.com" },
+  { pattern = "www.joemarmaribujoc.com/prod*", zone_name = "joemarmaribujoc.com" }
 ]
 
 [assets]

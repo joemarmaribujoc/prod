@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growtopia Shop UI Revamp · Research Methods</title>
+<meta name="description" content="Interview-ready answers: a Growtopia study walkthrough, a decision reversed on user feedback, a four-week research plan for a new banking feature, and the Growtopia Shop UI Revamp research methods with the full brief below.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">UX</span>
+      <div>
+        <strong>Growtopia Shop UI Revamp</strong>
+        <span>Interview answers and research methods</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn ghost" href="../../index.html">&larr; Portfolio</a>
+      <button class="btn primary" type="button" onclick="window.print()">Print / save PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="sheet" aria-labelledby="title">
+    <p class="kicker">Interview answers and quick reference</p>
+    <h1 id="title">Research interview answers</h1>
+    <p class="lede">Four answers: the Growtopia study walkthrough, a decision reversed on user feedback, a four-week research plan for a new banking feature, and the research methods behind the Growtopia Shop UI Revamp. The original brief is in full at the end.</p>
+
+    <div class="feature">
+      <p class="kicker">Question 01 <span class="sep" aria-hidden="true">·</span> Study walkthrough</p>
+      <h2 id="q-study" class="question-text">"Walk us through a research study you ran end to end. What was the question, what did you do, and what changed because of it?"</h2>
+      <p class="answer feature-answer">In 2020 I led the research and redesign of the Growtopia shop and checkout. The question was why players were making accidental purchases. The assumption was that we were pushing players into purchases they did not want. Before I drew anything, I read the support tickets. They pointed somewhere simpler: players lost track of which item was selected, then pressed one shared Buy button.</p>
+      <p class="answer feature-answer">So I rebuilt the flow around that finding. I mapped the six-stage customer journey from browsing through payment to the silence afterwards. The new shop gave selected items a clear state, the confirmation screen showed the full bundle maths, and the buy button carried the currency. I ran usability tests and playtest loops, worked with producers and engineers to ship the rebuild, and when engineering cut the explicit Cancel button late in the sprint, I protected the currency label and logged Cancel for fast follow.</p>
+      <p class="answer feature-answer">After the rebuild, accidental-purchase reports roughly halved. The storefront shipped in March 2020 and is still live six years later.</p>
+      <p class="answer feature-answer">The limit is that this happened inside a live game economy, not a bank, and the evidence was support tickets, journey mapping, usability tests and playtests.</p>
+    </div>
+
+    <div class="feature">
+      <p class="kicker">Question 02 <span class="sep" aria-hidden="true">·</span> Feedback after launch</p>
+      <h2 id="q-feedback" class="question-text">"Tell us about a time user feedback changed a decision after launch."</h2>
+      <p class="answer feature-answer">On Growtopia, we moved the button that opens the in-game store to a position we thought worked better in the layout. Players pushed back and complained about where the entry point had gone.</p>
+      <p class="answer feature-answer">I gathered that feedback, collated it, and presented it to stakeholders as a post-implementation usability evaluation. The old position was already close to muscle memory for our players, so the move broke a habit they relied on. I made the case for putting the entry point button back where it was, and we moved it back.</p>
+      <p class="answer feature-answer">The lesson I took was to be careful with button changes and bring user feedback in before the decision next time.</p>
+    </div>
+
+    <div class="feature">
+      <p class="kicker">Question 03 <span class="sep" aria-hidden="true">·</span> Research plan in four weeks</p>
+      <h2 id="q-plan" class="question-text">"How would you plan a research study for a new digital banking feature in its first four weeks?"</h2>
+      <p class="answer feature-answer">First I'd ask what problem we're solving, who the users and segments are, what supporting data we have, and what we already know about the problem.</p>
+      <p class="answer feature-answer">In week one I'd align the product owner, designer and engineers. I'd pull existing evidence such as support tickets, complaints and product analytics, then write a research plan.</p>
+      <p class="answer feature-answer">In week two I'd run 8 to 10 interviews and concept tests, covering both English and Arabic speakers if the product serves both. After that comes usability tests on a prototype plus a short survey.</p>
+      <p class="answer feature-answer">In week four I'd create a journey map or a persona only if they are actually important to building the feature, plus a readout tied to the decision.</p>
+      <p class="answer feature-answer">I've run usability tests, ticket analysis and journey mapping on a live product. A study inside a bank would be my first.</p>
+    </div>
+
+    <h2 id="answer">The methods answer</h2>
+    <p class="answer">We ran two tracks: in-studio testing and remote testing. In the studio, one-on-one interviews told us how familiar guests were with Growtopia, whether they used the shop, and what they bought in other mobile games. For the layouts, we combined A/B testing with lab usability studies and benchmarking. New and veteran players took on real shop tasks, like buying a world lock pack or seed packs, on both the current and the new layout. They thought out loud as they went. We watched how many steps and how long it took them to find an item, and where their eyes went on screen. Remotely, unmoderated studies let beta testers compare both layouts in their own time and answer a survey. Intercept surveys gave us a way to ask live players what they wanted improved in the shop. We planned 5 to 12 guest users, half new and half veterans who had played for at least a year, in 15 to 20 minute sessions. A parent or guardian signed the NDA.</p>
+
+    <div class="stats" aria-label="Numbers to remember">
+      <div class="stat"><strong>5-12</strong><span>guest users in the studio</span></div>
+      <div class="stat"><strong>15-20 min</strong><span>per session</span></div>
+      <div class="stat"><strong>50 / 50</strong><span>new and veteran players</span></div>
+    </div>
+
+    <h2 id="methods">Methods at a glance</h2>
+    <div class="table-wrap">
+      <table class="methods">
+        <thead>
+          <tr><th scope="col">Method</th><th scope="col">What we did</th><th scope="col">What it told us</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Interviews</th>
+            <td data-label="What we did">Talked with guests one-on-one about Growtopia, the shop, and buying in other mobile games.</td>
+            <td data-label="What it told us">Their familiarity with the game and their shop habits.</td>
+          </tr>
+          <tr>
+            <th scope="row">Hybrid: A/B testing, lab usability studies, usability benchmarking</th>
+            <td data-label="What we did">Gave new and veteran players real shop tasks on layout A and layout B. Players thought out loud while we timed steps, time to find an item, and friction to purchase.</td>
+            <td data-label="What it told us">How easy each layout was to understand and buy from, for both groups.</td>
+          </tr>
+          <tr>
+            <th scope="row">Eyetracking</th>
+            <td data-label="What we did">Recorded where participants looked on screen while they did the tasks.</td>
+            <td data-label="What it told us">Where attention went in each layout.</td>
+          </tr>
+          <tr>
+            <th scope="row">Unmoderated UX studies (remote)</th>
+            <td data-label="What we did">Beta testers compared the current and new layouts on their own, then answered a survey.</td>
+            <td data-label="What it told us">A remote comparison without a lab visit.</td>
+          </tr>
+          <tr>
+            <th scope="row">Intercept surveys (remote)</th>
+            <td data-label="What we did">Short surveys triggered inside the app for live players.</td>
+            <td data-label="What it told us">What live users want improved in the shop.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="requirements">In-studio requirements</h2>
+    <p class="shared-note">Both groups: within Growtopia's average age range (suggested 15-25), casual or hardcore gamers, and accompanied by a parent or guardian who signs the NDA.</p>
+    <div class="profiles">
+      <div class="profile">
+        <h3>New user <span>50% of guests</span></h3>
+        <p>New to the game.</p>
+      </div>
+      <div class="profile">
+        <h3>Veteran user <span>50% of guests</span></h3>
+        <p>Has been playing Growtopia for at least a year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FULL DOCUMENT ============ -->
+  <section class="sheet doc" aria-labelledby="full">
+    <p class="kicker">Original reference</p>
+    <h2 id="full">Full document</h2>
+    <p class="hint">The research brief in full, original wording.</p>
+
+    <h3 class="doc-title">Growtopia Shop UI Revamp - Research Methods</h3>
+
+    <h4>In-Studio User Testing</h4>
+    <p><strong>Interviews:</strong> a researcher meets with participants one-on-one to discuss in depth what the participant thinks about the topic in question.</p>
+    <p><strong>Reason:</strong> We want to find out the guest user's familiarity with Growtopia, if they use our in-game shop, if they play other mobile games, and if they have experiences with purchasing from other game's in-game shops.</p>
+    <p><strong>A/B Testing (also known as "multivariate testing," "live testing," or "bucket testing"):</strong> a method of scientifically testing different designs on a site by randomly assigning groups of users to interact with each of the different designs and measuring the effect of these assignments on user behavior.</p>
+    <p><strong>Usability-Lab Studies:</strong> participants are brought into a lab, one-on-one with a researcher, and given a set of scenarios that lead to tasks and usage of specific interest within a product or service.</p>
+    <p><strong>Usability Benchmarking:</strong> tightly scripted usability studies are performed with several participants, using precise and predetermined measures of performance.</p>
+
+    <div class="method-block">
+      <h5>Hybrid of A/B Testing, Usability-Lab Studies, and Usability Benchmarking</h5>
+      <p><strong>Reason:</strong> We are trying to find out how much friction is there to make a purchase in the current shop layout (A) when compared to the new shop layout (B) for both new and veteran players. This is to observe our guest user's understanding of the shop layouts by giving them some scenarios to find out how many steps and how long does it take for them to find a specific item in the shop for both layouts. We can choose to highlight some shop items like: IOTMs, Gem Bundles, Subscriptions, World Locks, Seed Packs, Backpack Upgrades, etc. (can be discussed, open for suggestions).</p>
+      <ul>
+        <li>We ask them to say out loud what their actions are as they navigate the shop.</li>
+        <li>We observe what they say and what they actually do in the shop.</li>
+      </ul>
+      <p class="label">Scenario examples:</p>
+      <ul>
+        <li>You created a world named "BUYNEWIOTM" and would like to lock it quickly, but you don't have world locks in your inventory. You have enough gems to buy a world lock pack in the shop.</li>
+        <li>You want to get new seeds to plant in your world, but you only get dirt, cave background, and rock seeds from a newly created world. You have enough gems to buy packs in the shop.</li>
+      </ul>
+    </div>
+
+    <p><strong>Eyetracking:</strong> an eyetracking device is configured to precisely measure where participants look as they perform tasks or interact naturally with websites, applications, physical products, or environments.</p>
+    <p><strong>Reason:</strong> This will help us further analyze user interaction with the shop by recording where they focus on the screen.</p>
+
+    <h4>Remote User Testing</h4>
+    <p><strong>Unmoderated UX Studies:</strong> a quantitative or qualitative and automated method that uses a specialized research tool to captures participant behaviors (through software installed on participant computers/browsers) and attitudes (through embedded survey questions), usually by giving participants goals or scenarios to accomplish with a site or prototype.</p>
+    <p><strong>Reason:</strong> This is an alternative to Usability-Lab testing where we give instructions to selected beta testers to compare the current shop and the new shop layout. We will also require them to answer a survey to</p>
+    <p><strong>Intercept Surveys:</strong> a survey that is triggered during the use of a site or application.</p>
+    <p><strong>Reason:</strong> This is something that we can do for live users to get their thoughts on what can be improved in the Growtopia shop. (Open for suggestions on questions to include in survey)</p>
+
+    <h4>In-Studio User Testing Requirements:</h4>
+    <p><strong>Sample size:</strong> 5-12 guest users</p>
+    <p><strong>Session Length:</strong> 15-20 minutes per user</p>
+    <p><strong>New User (50% of the guest users):</strong></p>
+    <ul>
+      <li>Within Growtopia's average age range.</li>
+      <li>New to the game</li>
+      <li>Can be a casual or hardcore gamer.</li>
+      <li>Have a Parent/Guardian accompany them and let them sign an NDA.</li>
+    </ul>
+    <p><strong>Veteran User (50% of the guest users):</strong></p>
+    <ul>
+      <li>Within Growtopia's average age range. (suggested age range of 15-25 y/o)</li>
+      <li>Have been playing growtopia for at least a year.</li>
+      <li>Can be a casual or hardcore gamer.</li>
+      <li>Have a Parent/Guardian accompany them and let them sign an NDA.</li>
+    </ul>
+  </section>
+
+</main>
+
+</body>
+</html>

@@ -1,12 +1,12 @@
-// Serves this repo under https://www.joemarmaribujoc.com/ui/.
-// Requests arrive with the /ui prefix, while the site files live at the repo
+// Serves this repo under https://www.joemarmaribujoc.com/prod/.
+// Requests arrive with the /prod prefix, while the site files live at the repo
 // root, so the prefix is stripped before the assets binding serves the file.
 
-const PREFIX = "/ui";
+const PREFIX = "/prod";
 
 // Static Assets canonicalise HTML URLs with root-relative redirects, for example
-// /case-study/case01.html -> /case-study/case01. Put the /ui prefix back on
-// those Location headers so visitors stay on the /ui site instead of landing
+// /case-study/case01.html -> /case-study/case01. Put the /prod prefix back on
+// those Location headers so visitors stay on the /prod site instead of landing
 // on the apex site.
 function withPrefix(location, origin) {
   try {
