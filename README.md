@@ -28,5 +28,12 @@ npx wrangler deploy
 ```
 
 `wrangler.toml` targets the `prod-site` Worker with routes for
-`joemarmaribujoc.com/prod*` and `www.joemarmaribujoc.com/prod*`. Deploying needs
-Cloudflare credentials and has not been run yet.
+`joemarmaribujoc.com/prod*` and `www.joemarmaribujoc.com/prod*`.
+
+Deployed on 27 December 2026 with Wrangler 4.177.0 (version
+`a9771928-4886-4cd3-9642-f6732ef0a850`). Live at:
+
+- https://www.joemarmaribujoc.com/prod/
+- https://www.joemarmaribujoc.com/prod/work/shop-revamp-research/
+
+Redeploy after any change with `npx wrangler deploy` from this folder.
