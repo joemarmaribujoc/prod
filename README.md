@@ -15,6 +15,8 @@ serves the files through Cloudflare Workers Static Assets, so the apex site
 | File | Change |
 | --- | --- |
 | `work/shop-revamp-research/index.html`, `styles.css` | New page: Growtopia Shop UI Revamp research methods. |
+| `case-study/case01.html` | New "The rebuild" section: wireframes to shipped Store/Shop, then the currency HUD, seven tabs and curated section headers. Purchase-modal anatomy replaced with the shop button layer breakdown. |
+| `case-study/assets/` | Added the wireframe, currency HUD, tab navigation, section header and shop button breakdown images; refreshed the shipped storefront capture at higher resolution. |
 | `index.html` | Third case-study card linking to the research page. |
 | `styles.css` | Case-study card grid fits three cards on desktop. |
 | `worker.js` | Prefix is `/prod` instead of `/ui`. |
@@ -31,9 +33,10 @@ npx wrangler deploy
 `joemarmaribujoc.com/prod*` and `www.joemarmaribujoc.com/prod*`.
 
 Deployed on 27 December 2026 with Wrangler 4.177.0 (version
-`a9771928-4886-4cd3-9642-f6732ef0a850`). Live at:
+`598abb44-53dd-429d-af28-f279af8a117f`). Live at:
 
 - https://www.joemarmaribujoc.com/prod/
 - https://www.joemarmaribujoc.com/prod/work/shop-revamp-research/
+- https://www.joemarmaribujoc.com/prod/case-study/case01
 
 Redeploy after any change with `npx wrangler deploy` from this folder.

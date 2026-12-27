@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growtopia — Storefront Rebuild (2020) · Joemar Maribujoc</title>
-<meta name="description" content="Case study: leading the UI/UX redesign of Growtopia's in-game store. Information architecture, tile systems, purchase-flow clarity, and shipping in a live F2P economy.">
+<meta name="description" content="Case study: rebuilding Growtopia's Store/Shop from wireframes to the shipped storefront — seasonal event and curated fallback layouts, seven-tab navigation, currency HUD, section headers and shop button anatomy.">
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,6 +498,64 @@
     padding:7px 11px;border-radius:2px;text-decoration:none;background:none;
   }
   .cs-nav .back:hover,.cs-nav .back:focus-visible{border-color:#D4FF3F;color:#D4FF3F}
+
+  /* ---------- rebuild: wireframes, shipped build, feature breakdown ---------- */
+  .cs-wf-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;
+  }
+  .cs-wf{margin:0;display:flex;flex-direction:column}
+  .cs-wf .cs-frame{background:#fff;aspect-ratio:1270/900;display:flex;align-items:center;justify-content:center}
+  .cs-wf .cs-frame img{width:100%;height:100%;object-fit:contain;object-position:center}
+  .cs-wf .cs-caption{align-items:flex-start}
+  .cs-wf .cs-caption span:first-child{padding-top:3px}
+  .cs-flow{
+    display:flex;align-items:center;gap:16px;margin:36px 0 0;
+    color:var(--smoke);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .cs-flow::before,.cs-flow::after{content:"";height:1px;flex:1;background:var(--dim)}
+  .cs-flow b{color:var(--acid);font-weight:500}
+  .cs-flow .arrow{font-family:var(--font-display);font-size:22px;line-height:1;color:var(--acid);letter-spacing:0}
+  .cs-shipped{margin-top:24px}
+  .cs-features{margin-top:28px;border-top:1px solid var(--dim)}
+  .cs-feature{
+    display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;align-items:center;
+    padding:34px 0;border-bottom:1px solid var(--dim);
+  }
+  .cs-feature-copy{min-width:0}
+  .cs-feature-kicker{
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;
+    color:var(--acid);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .cs-feature-kicker b{
+    display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--acid);
+    border-radius:999px;font-weight:500;font-size:11px;letter-spacing:0;
+  }
+  .cs-feature h4{
+    font-family:var(--font-display);font-size:clamp(24px,2vw,30px);font-weight:800;text-transform:uppercase;
+    line-height:.98;letter-spacing:.005em;color:var(--bone);margin-bottom:12px;
+  }
+  .cs-feature p{color:#C9C7BE;font-size:16px;line-height:1.62;margin:0}
+  .cs-feature p strong{color:var(--bone)}
+  .cs-crop{margin:0;min-width:0}
+  .cs-crop-panel{
+    background:#FBFBF8;border:1px solid rgba(236,234,228,.14);border-radius:4px;
+    padding:26px 28px;display:flex;flex-direction:column;gap:14px;overflow:hidden;
+  }
+  .cs-crop-panel img{display:block;width:100%;height:auto}
+  .cs-crop figcaption{
+    margin-top:10px;color:var(--smoke);font-size:12.5px;line-height:1.5;
+  }
+  .cs-crop figcaption b{color:var(--bone);font-weight:500}
+  .cs-breakdown-figure{max-width:780px;margin-left:auto;margin-right:auto}
+  .cs-breakdown-figure .cs-frame{background:#FBFBF8;padding:18px}
+  .cs-breakdown-figure .cs-caption{max-width:none}
+  @media (max-width:820px){
+    .cs-wf-grid{grid-template-columns:1fr}
+    .cs-feature{grid-template-columns:1fr;gap:22px;padding:28px 0}
+  }
+  @media (max-width:760px){
+    .cs-crop-panel{padding:18px}
+  }
 </style>
 
 </head>
@@ -598,32 +656,132 @@
           events, monthly Item of the Season drops, and staple building supplies.
         </p>
         <p class="cs-copy">
-          We anchored the new storefront on a <strong>Featured takeover</strong>—a dedicated landing tab
-          with a live countdown timer and event progress bar. Everything tied to the active event lives
-          above the fold in one place, regardless of currency. Grouping gem packs, Grow Token items, and
-          real-money USD bundles inside an event-themed frame gave customers clear context for why mixed
-          currencies sat side-by-side, while giving live-ops a predictable template they could skin for
-          every event without custom UI engineering.
+          We anchored the new storefront on a <strong>Featured takeover</strong> at the top of Gems &amp; VIP,
+          the tab the shop opens on: a seasonal event banner with a live progress bar and countdown timer
+          when an event is running, or a curated item grid when one isn't. Everything tied to the active
+          event lives above the fold in one place, regardless of currency. Grouping gem packs, Grow Token
+          items, and real-money USD bundles inside an event-themed frame gave customers clear context for
+          why mixed currencies sat side-by-side, while giving live-ops a predictable template they could
+          skin for every event without custom UI engineering.
         </p>
 
       </div>
-
-      <figure class="cs-figure">
-        <div class="cs-frame">
-          <img src="assets/grow-store-screenshot.webp" alt="The redesigned shop: Sgt. Stuffins' Revenge event, seven category tabs, currency HUD">
-        </div>
-        <figcaption class="cs-caption">
-          <span>Fig 02</span>
-          <span>The redesigned storefront. Opens into the featured event with its catch-progress bar, the seven fixed category tabs, and a persistent currency HUD. Every card uses the same frame.</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
-  <!-- 03 SYSTEM -->
+  <!-- 03 REBUILD -->
   <section class="cs-section">
     <div class="wrap">
-      <div class="cs-label"><b>03</b><span>The system</span></div>
+      <div class="cs-label"><b>03</b><span>The rebuild</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">From a box-and-line wireframe to the shop that shipped.</h2>
+        <p class="cs-lead">
+          Before the pixel art, two wireframes settled what the overhauled Store/Shop would show on the
+          days when a seasonal event was running—and on the days when one wasn't.
+        </p>
+        <p class="cs-copy">
+          Both kept the same shell: the currency HUD at the top, seven category tabs beneath it, and a
+          <strong>Featured</strong> rail doing the merchandising. The only variable was what sat under that rail.
+        </p>
+      </div>
+
+      <h3 class="cs-h3">Wireframe - Store/Shop Overhaul</h3>
+
+      <div class="cs-wf-grid">
+        <figure class="cs-wf">
+          <div class="cs-frame">
+            <img src="assets/shop-wireframe0.webp" alt="Wireframe 0: seasonal event variant of the Growtopia Store/Shop overhaul with timer, progress bar and three feature cards">
+          </div>
+          <figcaption class="cs-caption">
+            <span>Fig 02 · Event live</span>
+            <span><strong>Wireframe 0 — seasonal event banner.</strong> When an event is running, the banner takes over the Featured area: event title, a central progress bar with its milestone marker, a live countdown timer, and three cards beneath it for the seasonal mystery box, an event-world shortcut and the seasonal item pack. A player sees the event the moment the shop opens.</span>
+          </figcaption>
+        </figure>
+        <figure class="cs-wf">
+          <div class="cs-frame">
+            <img src="assets/shop-wireframe1.webp" alt="Wireframe 1: fallback layout with a curated grid of store items when no seasonal event is running">
+          </div>
+          <figcaption class="cs-caption">
+            <span>Fig 03 · No event</span>
+            <span><strong>Wireframe 1 — the fallback.</strong> When no seasonal event is live, the banner comes out and the Featured area becomes a curated 2×3 grid of store items instead. The same tabs and wallet balances stay put, so the landing page still leads with desirable items and packs rather than an empty hero.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-flow" aria-hidden="true">
+        <span>Wireframes</span><span class="arrow">→</span><span><b>Shipped storefront</b></span>
+      </div>
+
+      <figure class="cs-figure cs-shipped">
+        <div class="cs-frame">
+          <img src="assets/grow-store-screenshot.webp" alt="Implemented Store/Shop with a live seasonal event banner, progress bar, timer, seven tabs and currency HUD">
+        </div>
+        <figcaption class="cs-caption">
+          <span>Fig 04 · Implemented</span>
+          <span>The shipped Store/Shop, captured in-engine. The production build follows the event wireframe block for block: the seasonal banner fills the Featured takeover, the progress bar and countdown sit in the centre, and three featured cards sit below it. What changed is the surface: real pixel art, iconography, colour and live balances.</span>
+        </figcaption>
+      </figure>
+
+      <h3 class="cs-h3" style="margin-top:64px">What changed in the updated Store/Shop</h3>
+      <div class="narrow">
+        <p class="cs-copy">
+          Under that shell, three changes do most of the work: the wallet is always visible, the catalogue
+          has a fixed address for every kind of item, and the Gems &amp; VIP landing page is broken up by
+          curated section headers.
+        </p>
+      </div>
+
+      <div class="cs-features">
+        <article class="cs-feature">
+          <div class="cs-feature-copy">
+            <span class="cs-feature-kicker"><b>A</b> Currencies</span>
+            <h4>One wallet, visible before the first tap.</h4>
+            <p>GrowTokens, Gems (the game currency) and Vouchers now sit in a single HUD at the top of the shop, each with its own icon and live balance. Players can see what they can spend on items and packs before they open a category, instead of hunting for a gem count outside the window.</p>
+          </div>
+          <figure class="cs-crop">
+            <div class="cs-crop-panel">
+              <img src="assets/grow-game-currencies.webp" alt="Currency HUD showing GrowTokens, Gems (Game Currency) and Vouchers with their balances">
+            </div>
+            <figcaption><b>Currency HUD.</b> GrowTokens, Gems (Game Currency) and Vouchers, pinned above the tab row.</figcaption>
+          </figure>
+        </article>
+
+        <article class="cs-feature">
+          <div class="cs-feature-copy">
+            <span class="cs-feature-kicker"><b>B</b> Navigation</span>
+            <h4>Seven tabs, one obvious front door.</h4>
+            <p>The catalogue is split into seven icon-labelled tabs—Gems &amp; VIP, Player Items, World Building, Activities, Creativity, Grow Tokens and Grow Vouchers. <strong>Gems &amp; VIP</strong> is selected on open, so the premium offers are the first thing a player sees. Every item category is one tap away and never changes position.</p>
+          </div>
+          <figure class="cs-crop">
+            <div class="cs-crop-panel">
+              <img src="assets/grow-tab-navigation-item-categories.webp" alt="Seven Store/Shop tabs: Gems & VIP, Player Items, World Building, Activities, Creativity, Grow Tokens and Grow Vouchers">
+            </div>
+            <figcaption><b>Tab navigation.</b> Gems &amp; VIP is the default; six item categories sit beside it in a fixed order.</figcaption>
+          </figure>
+        </article>
+
+        <article class="cs-feature">
+          <div class="cs-feature-copy">
+            <span class="cs-feature-kicker"><b>C</b> Curated sections</span>
+            <h4>Headers that keep the landing page selling.</h4>
+            <p>Gems &amp; VIP is the default landing page whenever a player opens the Store/Shop. Its content is divided by two strong section headers: <strong>Featured</strong>, which holds either the seasonal event takeover or the curated item grid, and <strong>Get More Gems!</strong>, which introduces the gem packs. The headers stay constant while the merchandising underneath changes with the calendar.</p>
+          </div>
+          <figure class="cs-crop">
+            <div class="cs-crop-panel">
+              <img src="assets/shop-curated-section-header-featured.webp" alt="Featured section header with a star icon">
+              <img src="assets/shop-curated-section-header-gems.webp" alt="Get More Gems! section header with a gem icon">
+            </div>
+            <figcaption><b>Curated section headers.</b> “Featured” and “Get More Gems!” organise the Gems &amp; VIP landing page.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SYSTEM -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>04</b><span>The system</span></div>
       <div class="narrow">
         <h2 class="cs-h2">Seven clear addresses, one modular card, and a modal that shows the math.</h2>
         <p class="cs-copy">
@@ -639,14 +797,14 @@
           <div class="cs-tier-n"><span class="cs-accent">Tier 01</span><br>Featured Rail</div>
           <div>
             <h3>The seasonal event, framed as a storefront takeover.</h3>
-            <p>A dedicated landing surface featuring a live countdown timer, milestone tracker, and curated event bundles across currencies. Live-ops swaps art banners and item IDs for each event without touching layout prefabs.</p>
+            <p>A dedicated takeover at the top of the Gems &amp; VIP landing page, featuring a live countdown timer, milestone tracker, and curated event bundles across currencies. Live-ops swaps art banners and item IDs for each event without touching layout prefabs.</p>
           </div>
         </div>
         <div class="cs-tier">
           <div class="cs-tier-n"><span class="cs-accent">Tier 02</span><br>Navigation</div>
           <div>
             <h3>Seven fixed tabs, locked in order.</h3>
-            <p>The old list had no addresses. Any item could sit anywhere, and every event pushed evergreen stock further down. We tested the catalogue against how customers actually shop and landed on seven kinds of thing: Gems &amp; VIP, Avatar Items, World Building, Activities, Creativity, Grow Tokens, Grow Vouchers. Seven, locked in order, so the address never moves. Seven is also the ceiling: one more and the row stops being memorisable, one fewer and unrelated item types start sharing an address.</p>
+            <p>The old list had no addresses. Any item could sit anywhere, and every event pushed evergreen stock further down. We tested the catalogue against how customers actually shop and landed on seven kinds of thing: Gems &amp; VIP, Player Items, World Building, Activities, Creativity, Grow Tokens, Grow Vouchers. Gems &amp; VIP opens first; the other six stay locked in order, so the address never moves. Seven is also the ceiling: one more and the row stops being memorisable, one fewer and unrelated item types start sharing an address.</p>
             <p>The cost is rigidity: a new item type now has to earn a tab or live inside one. The gain is that live-ops can skin the shop for every event without engineering.</p>
           </div>
         </div>
@@ -664,30 +822,33 @@
           <img src="assets/shop-case-study.webp" alt="Growtopia standard Gems IAP section: Featured tab, gem packs with bonus percentages and local-currency prices">
         </div>
         <figcaption class="cs-caption">
-          <span>Fig 03</span>
+          <span>Fig 05</span>
           <span>The standard Gems IAP section: a Featured tab at the top, then the gem packs with their bonus percentages, the extra-value strip and the price in the customer’s local currency. This is the monetisation baseline every seasonal takeover sits on top of.</span>
         </figcaption>
       </figure>
 
-      <h3 class="cs-h3">Anatomy of the purchase modal</h3>
-      <div class="cs-anatomy">
-        <div class="cs-card-demo">
-          <div class="art">Item sprite · Title · Dimmed shop backdrop</div>
-          <div class="bar">
-            <div class="name" style="font-size:13px">You Get — Itemised bundle</div>
-            <div class="price">$ USD 49.99</div>
-          </div>
-        </div>
-        <ul class="cs-spec">
-          <li><span>Bundle contents</span><b>Itemised list with exact stack counts</b></li>
-          <li><span>Value math</span><b>Diamond Lock conversion shown upfront</b></li>
-          <li><span>Prerequisites</span><b>Backpack space warning above the fold</b></li>
-          <li><span>Commit CTA</span><b>Explicit currency code ($ USD / Gems) on button</b></li>
-          <li><span>Exit paths</span><b>Backdrop tap + corner X (+ designed Cancel)</b></li>
-          <li><span>Spatial anchor</span><b>Dimmed store grid remains visible behind modal</b></li>
-        </ul>
+      <h3 class="cs-h3">Anatomy of the shop button</h3>
+      <div class="narrow">
+        <p class="cs-copy">
+          Every product in the shop resolves to one tappable card, so I broke its construction into four
+          layers: the item name, the item art, the price and currency band, and the blue border and base
+          that frame the whole thing as a button. Keeping those layers separate meant new sprites and
+          prices could drop in without redrawing the component.
+        </p>
       </div>
-      <p class="cs-copy" style="margin-top:22px">
+
+      <figure class="cs-figure cs-breakdown-figure">
+        <div class="cs-frame">
+          <img src="assets/shop-button-breakdown.webp" alt="Shop button layer breakdown for the Auction Block item: item name, item art, price and currency, and blue button border and base, with the final composite at lower right">
+        </div>
+        <figcaption class="cs-caption">
+          <span>Fig 06 · Button layers</span>
+          <span>Exploded stack for the Auction Block card: item name, item art, price and currency, then the blue button border and base. The final composite at lower right is what a player actually taps in the grid.</span>
+        </figcaption>
+      </figure>
+
+      <h3 class="cs-h3">The purchase modal still had to show the math</h3>
+      <p class="cs-copy">
         Burying the Halloween restriction in a paragraph of tiny text was the single biggest UX failure
         in the old shop. The new confirmation modal pulls every prerequisite to the top: it itemizes
         exact stack quantities, spells out Diamond Lock exchange values, and flags backpack slot
@@ -705,7 +866,7 @@
           </div>
         </div>
         <figcaption class="cs-caption">
-          <span>Fig 04</span>
+          <span>Fig 07</span>
           <span>Left: the Figma spec pairing an explicit CANCEL button alongside the price CTA. Right: the v1 build that shipped, relying on the corner close button and backdrop tap after engineering scoped out the secondary button late in the sprint. Keeping the dimmed store grid visible and printing the currency directly on the CTA survived the cut and carried the usability gains.</span>
         </figcaption>
       </figure>
@@ -729,7 +890,7 @@
   <!-- 04 RESULT -->
   <section class="cs-section">
     <div class="wrap">
-      <div class="cs-label"><b>04</b><span>What changed</span></div>
+      <div class="cs-label"><b>05</b><span>What changed</span></div>
       <div class="narrow">
         <h2 class="cs-h2">A storefront that survived six years of seasonal events.</h2>
         <p class="cs-copy">
@@ -785,7 +946,7 @@
   <!-- 05 HONEST PART -->
   <section class="cs-section">
     <div class="wrap">
-      <div class="cs-label"><b>05</b><span>Production realities</span></div>
+      <div class="cs-label"><b>06</b><span>Production realities</span></div>
       <div class="narrow">
         <h2 class="cs-h2">What shipped, what got scoped out, and what comes next.</h2>
         <p class="cs-copy">
@@ -836,7 +997,7 @@
   <!-- 06 EVIDENCE -->
   <section class="cs-section">
     <div class="wrap">
-      <div class="cs-label"><b>06</b><span>Screen captures</span></div>
+      <div class="cs-label"><b>07</b><span>Screen captures</span></div>
       <div class="narrow">
         <h2 class="cs-h2">Before and after, captured in-engine.</h2>
         <p class="cs-copy">
