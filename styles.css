@@ -571,8 +571,7 @@ body.lb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce){.img-spin{animation-duration:2.4s}}
 
 /* ---------- selected work cards ---------- */
-.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:8px}
-@media (max-width:1040px){.pcards{grid-template-columns:1fr 1fr}}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
 .pcard{
   display:flex;flex-direction:column;text-decoration:none;color:inherit;
   background:var(--surface);border:1px solid var(--line);

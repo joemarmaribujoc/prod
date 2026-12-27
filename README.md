@@ -4,7 +4,8 @@ Portfolio variant served at **https://www.joemarmaribujoc.com/prod/**.
 
 A copy of the `ui` repository (`github.com/joemarmaribujoc/ui`) with one
 addition: the Growtopia Shop UI Revamp research page at
-`work/shop-revamp-research/`, linked from the home page.
+`work/shop-revamp-research/`. It is not linked from the home page; reach it by
+direct URL.
 
 The site files live at the repo root. `worker.js` strips the `/prod` prefix and
 serves the files through Cloudflare Workers Static Assets, so the apex site
@@ -14,11 +15,9 @@ serves the files through Cloudflare Workers Static Assets, so the apex site
 
 | File | Change |
 | --- | --- |
-| `work/shop-revamp-research/index.html`, `styles.css` | New page: Growtopia Shop UI Revamp research methods. |
-| `case-study/case01.html` | New "The rebuild" section: wireframes to shipped Store/Shop, then the currency HUD, seven tabs and curated section headers. Purchase-modal anatomy replaced with the shop button layer breakdown. |
+| `work/shop-revamp-research/index.html`, `styles.css` | New page: Growtopia Shop UI Revamp research methods (direct URL only; no home-page card). |
+| `case-study/case01.html` | New "The rebuild" section: wireframes to shipped Store/Shop, then the currency HUD, seven tabs and curated section headers. Purchase-modal anatomy replaced with the shop button layer breakdown. Fig 01 sits directly below the opening problem paragraph; Fig 05 sits directly below the paragraph that opens "The system". |
 | `case-study/assets/` | Added the wireframe, currency HUD, tab navigation, section header and shop button breakdown images; refreshed the shipped storefront capture at higher resolution. |
-| `index.html` | Third case-study card linking to the research page. |
-| `styles.css` | Case-study card grid fits three cards on desktop. |
 | `worker.js` | Prefix is `/prod` instead of `/ui`. |
 | `wrangler.toml` | Worker name `prod-site`, routes for `/prod*`. |
 | `README.md` | This file. |
