@@ -45,8 +45,8 @@ npx wrangler deploy
 `wrangler.toml` targets the `prod-site` Worker with routes for
 `joemarmaribujoc.com/prod*` and `www.joemarmaribujoc.com/prod*`.
 
-Deployed on 27 December 2026 with Wrangler 4.177.0 (version
-`7fee62da-8a0e-49ab-be66-0ebbda475060`). Live at:
+Deployed on 29 December 2026 with Wrangler 4.177.0 (version
+`149602bd-0772-4b31-8543-8f416d29eea3`). Live at:
 
 - https://www.joemarmaribujoc.com/prod/
 - https://www.joemarmaribujoc.com/prod/work/money-in-limbo/
