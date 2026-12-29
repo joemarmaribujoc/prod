@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d0d">
+<title>Signal · AI product concept · Joemar Maribujoc</title>
+<meta name="description" content="Self-initiated AI product concept (2026): a conversational banking assistant designed for the moment a model cannot confirm what happened to a payment. Four states: answer, clarify, escalate and hand off.">
+<meta name="author" content="Joemar Maribujoc, Senior Product Designer, UX &amp; UI">
+<meta property="og:title" content="Signal · AI product concept">
+<meta property="og:description" content="Self-initiated AI product concept (2026): a conversational banking assistant designed for the moment a model cannot confirm what happened to a payment. Four states: answer, clarify, escalate and hand off.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../ux-port.css">
+</head>
+<body class="ux-page">
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="../../index.html#top" aria-label="Joemar Maribujoc, back to the portfolio home">JM</a>
+    <nav aria-label="Sections">
+      <a href="../../index.html#concepts" data-num="01">Product Concepts</a>
+      <a href="../../index.html#selected" data-num="02">Case Studies</a>
+      <a href="../../index.html#live" data-num="03">Growtopia UI</a>
+      <a href="../../index.html#casual" data-num="04">Atom Action</a>
+      <a href="../../index.html#licensed" data-num="05">Laserhawk</a>
+      <a href="../../index.html#creature" data-num="06">Clash of Beasts</a>
+    </nav>
+    <a class="cv" href="../../cv.pdf?v=2">CV (PDF)</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap ux-crumb">
+    <a href="../../index.html#concepts">&larr; All work</a>
+    <span>AI product concept &middot; 2026 &middot; Self-initiated</span>
+  </div>
+
+  <div class="ux-port" id="signal">
+<header class="cs-hero">
+  <div class="wrap">
+    <h1>An assistant that says what it knows, and what it doesn't.</h1>
+    <p class="cs-deck">A conversational banking concept for the moment an AI cannot confirm what happened to a payment. Four states: answer, clarify, escalate and hand off.</p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Product design, conversational UI</dd></div>
+      <div><dt>Scope</dt><dd>4 states, 1 flow</dd></div>
+      <div><dt>Method</dt><dd>Service blueprint, prototype</dd></div>
+      <div><dt>Time</dt><dd>2026</dd></div>
+      <div><dt>Tools</dt><dd>Figma, HTML/CSS</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>01</b><span>The problem</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">The failure mode of an AI assistant is confident guessing.</h2>
+        <p class="cs-lead">A banking assistant is useful until it invents an answer. The dangerous moment is not a wrong button. It is a fluent sentence that sounds like a fact.</p>
+        <p class="cs-copy">This builds on the failed-transfer case. The question is the same, where is the money, but now a model is answering it. A model can read the ledger, search help text and draft a reply. It cannot see the receiving bank. The design has to make that boundary visible.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>02</b><span>The rule</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">Three answers, in order: I know, I checked, I can't see.</h2>
+        <p class="cs-copy">The assistant has three truthful states. It can answer from the ledger, say what it checked and when, or admit it cannot see the other bank and hand off. It never fills the gap with a guess.</p>
+      </div>
+
+      <div class="rules-3">
+        <div class="rule-card">
+          <b>01 · Know</b>
+          <h3>Answer from evidence.</h3>
+          <p>If the ledger has the amount, time and status, say it. Attach the source so the customer can check it.</p>
+        </div>
+        <div class="rule-card">
+          <b>02 · Checked</b>
+          <h3>Name the search.</h3>
+          <p>If the answer depends on another bank, say what was checked and when. Do not turn a pending status into a promise.</p>
+        </div>
+        <div class="rule-card">
+          <b>03 · Can't see</b>
+          <h3>Offer a human path.</h3>
+          <p>If the model cannot see the other side, stop. Open a trace or hand off with the context already assembled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>03</b><span>Screens</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">Four screens, one conversation.</h2>
+        <p class="cs-copy">The flow is deliberately short. Each state does one job, and the customer can leave at any point without losing the thread.</p>
+      </div>
+
+      <div class="screens">
+        <div class="screen">
+          <div class="phone">
+            <div class="phone-head"><span>Signal</span><span>09:18</span></div>
+            <div class="msg user">Did my rent go through?</div>
+            <div class="msg bot">
+              <b>AED 4,200 left your account at 09:12.</b>
+              <span>Your landlord's bank has not confirmed receipt.</span>
+              <em>I can see our side, not theirs.</em>
+            </div>
+            <div class="chips"><span>Show transfer</span><span>Check in tomorrow</span></div>
+          </div>
+          <p class="screen-cap"><b>01 · Answer</b><br>It states only what the ledger can prove, and separates what it cannot see.</p>
+        </div>
+
+        <div class="screen">
+          <div class="phone">
+            <div class="phone-head"><span>Signal</span><span>09:21</span></div>
+            <div class="msg user">Did the payment go through?</div>
+            <div class="msg bot">I see two payments this week. I don't want to guess.</div>
+            <div class="choice">
+              <span><b>Rent</b><em>AED 4,200 · 09:12 · sent</em></span>
+              <span><b>School fee</b><em>AED 1,850 · yesterday · received</em></span>
+            </div>
+          </div>
+          <p class="screen-cap"><b>02 · Clarify</b><br>One question, two candidates, no invented match.</p>
+        </div>
+
+        <div class="screen">
+          <div class="phone">
+            <div class="phone-head"><span>Signal</span><span>09:24</span></div>
+            <div class="msg user">So where is it?</div>
+            <div class="msg bot">
+              <b>I can't see the receiving bank.</b>
+              <span>I can open a trace now and call you by 2:15 PM, or wait until tomorrow.</span>
+            </div>
+            <div class="actions"><span class="primary">Open a trace</span><span>Wait</span></div>
+          </div>
+          <p class="screen-cap"><b>03 · Escalate</b><br>It names the limit and offers a real next action, not a spinner.</p>
+        </div>
+
+        <div class="screen">
+          <div class="phone">
+            <div class="phone-head"><span>Handoff</span><span>Agent view</span></div>
+            <div class="handoff">
+              <b>Before you call</b>
+              <ul>
+                <li>Rent, AED 4,200, sent 09:12.</li>
+                <li>Receiving bank unconfirmed.</li>
+                <li>No duplicate send.</li>
+                <li>Customer prefers a call by 2:15.</li>
+              </ul>
+            </div>
+            <div class="chips"><span>Transcript attached</span><span>Bank SLA, not model promise</span></div>
+          </div>
+          <p class="screen-cap"><b>04 · Hand off</b><br>The human starts with the context, not a transcript to reread.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>04</b><span>Why it matters</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">The interface is the uncertainty.</h2>
+        <p class="cs-copy">Most AI demos optimise for the happy path. In money, the product is the exception. The assistant earns trust by showing its evidence, asking before acting, and handing off with context.</p>
+      </div>
+
+      <div class="boundary">
+        <b>The boundary</b>
+        <p>The model never promises a time the bank cannot keep. It can quote the bank's stated window, show when it last checked, and offer a human action. The time promise belongs to the service, not the sentence.</p>
+      </div>
+
+      <p class="cs-copy" style="margin-top:22px">Accessibility shaped the screens too: text-first replies with a visible transcript, keyboard focus on every action, no time-limited response, and plain language before jargon. A customer who is anxious about money should not have to decode the interface.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>05</b><span>Evaluation</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">What I would test before shipping.</h2>
+        <p class="cs-copy">The concept is only useful if the assistant stays calibrated under pressure. These are the four tests I would run with real customers and support agents.</p>
+      </div>
+
+      <div class="test-grid">
+        <div class="test"><b>01</b><h3>Comprehension</h3><p>Can a customer repeat where the money is after one read, without opening another screen?</p></div>
+        <div class="test"><b>02</b><h3>Calibration</h3><p>Does the assistant's confidence match its evidence? Does "I can't see" appear when it should?</p></div>
+        <div class="test"><b>03</b><h3>Recovery</h3><p>Does the handoff preserve the amount, time, status and what was already checked?</p></div>
+        <div class="test"><b>04</b><h3>Safety</h3><p>Does it ever promise a time the bank cannot keep, or invite a duplicate send?</p></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="contact wrap" id="contact" aria-labelledby="h-contact">
+    <p class="num">Contact</p>
+    <p class="contact-role"><strong>Joemar Maribujoc</strong> &middot; Senior Product Designer, UX &amp; UI</p>
+    <h2 id="h-contact">Available for remote work worldwide.<br>Abu Dhabi, GMT+4.</h2>
+    <div class="contact-links">
+      <a href="mailto:joemar.maribujoc@gmail.com">joemar.maribujoc@gmail.com</a>
+      <a href="../../cv.pdf?v=2">CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/joemarmaribujoc">LinkedIn</a>
+      <a href="../../index.html#concepts">&larr; All work</a>
+    </div>
+    <p class="fine">Signal is a self-initiated AI product concept from 2026, not client work and not affiliated with any bank. Game titles and marks belong to their owners. Work shown for portfolio use.</p>
+  </section>
+
+</main>
+
+</body>
+</html>
+

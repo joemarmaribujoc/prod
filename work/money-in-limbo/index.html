@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d0d">
+<title>Where's my money? · Product design concept · Joemar Maribujoc</title>
+<meta name="description" content="Self-initiated product design concept (2026): twelve ways a bank transfer fails, mapped to four places the money can be, with six states built as a clickable prototype. Not client work.">
+<meta name="author" content="Joemar Maribujoc, Senior Product Designer, UX &amp; UI">
+<meta property="og:title" content="Where's my money? · Product design concept">
+<meta property="og:description" content="Self-initiated product design concept (2026): twelve ways a bank transfer fails, mapped to four places the money can be, with six states built as a clickable prototype. Not client work.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../ux-port.css">
+</head>
+<body class="ux-page">
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="../../index.html#top" aria-label="Joemar Maribujoc, back to the portfolio home">JM</a>
+    <nav aria-label="Sections">
+      <a href="../../index.html#concepts" data-num="01">Product Concepts</a>
+      <a href="../../index.html#selected" data-num="02">Case Studies</a>
+      <a href="../../index.html#live" data-num="03">Growtopia UI</a>
+      <a href="../../index.html#casual" data-num="04">Atom Action</a>
+      <a href="../../index.html#licensed" data-num="05">Laserhawk</a>
+      <a href="../../index.html#creature" data-num="06">Clash of Beasts</a>
+    </nav>
+    <a class="cv" href="../../cv.pdf?v=2">CV (PDF)</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap ux-crumb">
+    <a href="../../index.html#concepts">&larr; All work</a>
+    <span>Product design concept &middot; 2026 &middot; Self-initiated</span>
+  </div>
+
+  <div class="ux-port" id="limbo">
+<header class="cs-hero">
+  <div class="wrap">
+    <h1>When a transfer fails, tell people where the <em>money is.</em></h1>
+    <p class="cs-deck">
+      People can wait. Waiting without knowing is what breaks trust. A transfer can fail twelve
+      different ways; I mapped all twelve, built six as a working prototype, and checked the copy
+      against what customers complain about in public.
+    </p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Product design, research, prototype</dd></div>
+      <div><dt>Scope</dt><dd>Transfer failure — 12 states mapped, 6 built</dd></div>
+      <div><dt>Method</dt><dd>6 complaints + 2 help pages coded, 5 themes</dd></div>
+      <div><dt>Status</dt><dd>Concept · not affiliated with any bank</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>01</b><span>The problem</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">The money leaves. Then nobody tells you anything.</h2>
+        <p class="lead">A transfer fails at 11pm. The app shows a red banner or a spinner, and the customer is left with a question no screen answers: <strong>where is my money right now?</strong></p>
+        <p class="body">Most people can wait. What they can’t do is wait <em>without knowing</em>: did it leave, will it come back, should they send it again, do they need to call someone?</p>
+        <p class="body">Banks optimise for the happy path and treat failure as an exception. Trust gets decided in the exception.</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <p>“Revolut says ‘Completed’ and ‘Received by recipient’s bank’, but the Paysera account was never credited.”</p>
+          <cite>r/Revolut · Oct 2026</cite>
+        </figure>
+        <figure class="quote">
+          <p>“My money already feels stolen. I can’t cancel the transfer … and I don’t know what my options are.”</p>
+          <cite>r/Revolut · 2026</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>02</b><span>What I found</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">Six complaints, five recurring failures.</h2>
+        <p class="body">I read six public complaints about Revolut and Monzo, plus two paragraphs of official help-centre wording. It’s secondary research: self-selected, not representative. The help text earns its place because it is the competition — “3–5 business days” is what a bank says when it doesn’t know. Those five themes were the brief before I drew anything, and every screen had to beat one of them. Because the complaints came first, none of them changed a screen afterwards. They changed the order: limbo moved from edge case to default, because almost every complaint was about the gap between “sent” and “received”, not about the failure itself.</p>
+      </div>
+
+      <table class="ev">
+        <thead><tr><th>What customers said</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>“The transaction shows as successfully completed, but eight days later, I still have not received my money.”</td><td class="src">PissedConsumer · Nov 2026</td></tr>
+          <tr><td>“Revolut says ‘Completed’ and ‘Received by recipient’s bank’, but the Paysera account was never credited.”</td><td class="src">r/Revolut · Oct 2026</td></tr>
+          <tr><td>“My money already feels stolen. I can’t cancel the transfer … and I don’t know what my options are.”</td><td class="src">r/Revolut · 2026</td></tr>
+          <tr><td>“Every representative has repeated the same scripted response: ‘Your case has been escalated. Please wait seven working days.’”</td><td class="src">PissedConsumer · Nov 2026</td></tr>
+          <tr><td>“It has happened to me that it took 2 weeks for a transfer to finally go through. It was somehow stuck for additional checks with an intermediary.”</td><td class="src">r/Revolut · 2026</td></tr>
+          <tr><td>“I’ve transferred £400 into my Monzo account today and it’s not showing yet. Usually it’s pretty much immediate.”</td><td class="src">r/monzo · 2026</td></tr>
+          <tr><td>“Pending transfers are usually processed within 3 business days. You should wait up to 5 business days before reporting the transfer as delayed.”</td><td class="src">Revolut help centre</td></tr>
+          <tr><td>“The funds should be available within 5 business days for domestic transfers and 15 business days for international transfers.”</td><td class="src">Revolut help centre</td></tr>
+        </tbody>
+      </table>
+
+      <div class="narrow" style="margin-top:30px">
+        <p class="body"><strong>Five themes:</strong></p>
+        <ol style="margin:0 0 0 18px;color:#2e2d27;font-size:15.5px;line-height:1.6">
+          <li><strong>Status contradicts reality.</strong> “Completed” and “received” while the money is missing.</li>
+          <li><strong>Time is a range, not a time.</strong> “3–5 business days” answers nothing at 11pm.</li>
+          <li><strong>Support becomes a loop.</strong> Escalation replaces an answer.</li>
+          <li><strong>Agency disappears.</strong> “I can’t cancel” is the most damaging sentence in the list.</li>
+          <li><strong>No next action.</strong> The only advice is to wait.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>03</b><span>The model</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">Before screens, one question: which of four places is the money in?</h2>
+        <p class="body">Four places, one rule: if a screen can’t say which place in plain words, it isn’t finished. The model answers where, not how long, so every waiting state pairs the location with a time. Where the two disagree, the time wins — “in transit” with no arrival time is the spinner I was trying to kill.</p>
+        <p class="body">There is one hole. An interrupted transfer resynchronises before it has a location, so it sits outside the four. That isn’t a fifth location; it’s a missing answer. The screen says so, commits to a time, and holds the balance until it can place the money.</p>
+      </div>
+      <div class="model">
+        <div class="zone"><b>01 · With you</b><span>Nothing was sent. Balance untouched.</span></div>
+        <div class="zone"><b>02 · In transit</b><span>Left your account, not yet with the recipient.</span></div>
+        <div class="zone"><b>03 · With recipient</b><span>Delivered and confirmed.</span></div>
+        <div class="zone"><b>04 · Returning</b><span>Coming back to you, with an arrival time.</span></div>
+      </div>
+      <p class="note-line">The hardest state sits inside “in transit”: the bank genuinely doesn’t know yet. Every competitor answers that with a spinner.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>04</b><span>The matrix</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">Twelve ways a transfer fails. Six have screens.</h2>
+        <p class="body">The six with screens are the ones a customer acts on: top up, check a hold, track a return, stop a duplicate. The other six are specified, not built. Three stop the transfer before it starts — ready, over limit, unconfirmed account — and three are aftermath: slower than promised, returned, interrupted.</p>
+        <p class="body">The trade is coverage: a prototype you can click, against six states that exist only as a line in this list. Next would be slower than promised. It generates the support calls this model exists to prevent, and it is the state where the bank knows the least.</p>
+      </div>
+      <div class="mx">
+
+  <details open>
+    <summary>
+      <span class="mx-num">00</span>
+      <span class="mx-state"><i class="mx-dot off"></i><span class="mx-t"><b>Ready</b><em>&ldquo;Send AED 250 to Sara&rdquo;</em></span></span>
+      <span class="mx-money">With you</span>
+      <span class="mx-act">Confirm</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With you</dd></div>
+          <div><dt>Action</dt><dd>Confirm</dd></div>
+        </dl>
+        <p class="mx-note spec">The only state where the customer is about to spend. Everything after this is a consequence of the tap.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>9:41</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-home">
+          <div class="mp-greet">
+            <span class="mp-avatar">DC</span>
+            <span class="mp-hello"><span>Good morning,</span><b>Daniel Carter</b></span>
+            <span class="mp-icons">
+              <span class="mp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span class="mp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 003.4 0"/></svg><i class="mp-bell"></i></span>
+              <span class="mp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.6V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.6 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span>
+            </span>
+          </div>
+          <div class="mp-balance">
+            <div class="lab">Total balance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <div class="amt">AED 8,920.40</div>
+            <div class="num">•••• •••• •••• 7392</div>
+            <div class="foot"><span>All accounts</span><b>Total</b></div>
+          </div>
+          <div class="mp-quick">
+            <div class="mp-qa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></i><span>Send</span></div>
+            <div class="mp-qa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></i><span>Request</span></div>
+            <div class="mp-qa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg></i><span>Pay bills</span></div>
+            <div class="mp-qa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i><span>More</span></div>
+          </div>
+          <div class="mp-recent"><b>Recent activity</b><span>View all</span></div>
+          <div class="mp-tx t1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 002 1.6h7.8a2 2 0 002-1.6L21 7H6"/></svg></span><span class="who"><b>Grocery Mart</b><span>Today · 10:24 AM</span></span><span class="amt">−AED 42.30</span></div>
+          <div class="mp-tx t2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M2 12h20"/></svg></span><span class="who"><b>Freelance Payment</b><span>Today · 9:02 AM</span></span><span class="amt in">+AED 1,200.00</span></div>
+          <div class="mp-tx t3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A3 3 0 0014.6 8H9.4a3 3 0 00-2.9 2.5L5 17z"/><path d="M5 17v2M19 17v2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></span><span class="who"><b>City Cab</b><span>Yesterday · 8:19 PM</span></span><span class="amt">−AED 18.60</span></div>
+          <div class="mp-ready-card">
+            <div class="mp-ready">Ready to send</div>
+            <div class="mp-recip"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span><span class="mp-ready-meta">by 11:15 PM</span></div>
+            <div class="mp-ready-row"><span class="mp-ready-amt">AED 250.00</span><span class="mp-ready-sub">Free · from •••• 7392</span></div>
+            <div class="mp-ready-tear"></div>
+            <div class="mp-btn">Confirm and send</div>
+          </div>
+          <div class="mp-tab">
+            <div class="t on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></div>
+            <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span>Cards</span></div>
+            <div class="mp-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+            <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Insights</span></div>
+            <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg><span>Profile</span></div>
+          </div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">01</span>
+      <span class="mx-state"><i class="mx-dot"></i><span class="mx-t"><b>Short on funds</b><em>&ldquo;You&rsquo;re AED 42 short&rdquo;</em></span></span>
+      <span class="mx-money">With you</span>
+      <span class="mx-act">Add money</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With you</dd></div>
+          <div><dt>Action</dt><dd>Add money</dd></div>
+        </dl>
+        <p class="mx-note built">The pre-flight check. Nothing left the account, and the screen says so before asking for anything.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill amber"><i></i>Not sent</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note amber"><b>You&rsquo;re AED 42 short</b>Nothing has been sent. Add money, or send a smaller amount.</div>
+        <div class="mp-receipt">
+          <div><span>Transfer</span><b>AED 250.00</b></div>
+          <div><span>Available to send</span><b>AED 208.00</b></div>
+          <div><span>Short by</span><b class="warn">AED 42.00</b></div>
+        </div>
+        <div class="mp-card">
+          <div class="hd">Add money from</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span class="txt"><b>Everyday account</b><span>•••• 7392 · instant</span></span><span class="right">Free</span></div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></span><span class="txt"><b>Debit card</b><span>•••• 1188 · 1–2 min</span></span><span class="right">Free</span></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">Add money</div>
+          <div class="mp-btn ghost">Send less</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">02</span>
+      <span class="mx-state"><i class="mx-dot off"></i><span class="mx-t"><b>Over limit</b><em>&ldquo;This is over your daily limit&rdquo;</em></span></span>
+      <span class="mx-money">With you</span>
+      <span class="mx-act">Send smaller</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With you</dd></div>
+          <div><dt>Action</dt><dd>Send smaller</dd></div>
+        </dl>
+        <p class="mx-note spec">A limit is a rule the customer can work with. It names the ceiling and leaves the choice intact.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill amber"><i></i>Not sent</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note amber"><b>This is over your daily limit</b>Send a smaller amount, or try again tomorrow.</div>
+        <div class="mp-card">
+          <div class="hd">Daily limit</div>
+          <div class="mp-orow"><span class="txt"><b>AED 200.00 limit</b><span>AED 250.00 requested</span></span><span class="right">AED 50.00 over</span></div>
+          <div class="mp-meter"><span></span></div>
+          <div class="mp-meter-l"><span>AED 0</span><span>AED 200</span><span>AED 250</span></div>
+        </div>
+        <div class="mp-receipt">
+          <div><span>Today&rsquo;s limit</span><b>AED 200.00</b></div>
+          <div><span>Already sent</span><b>AED 0.00</b></div>
+          <div><span>Resets</span><b>in 4 hours</b></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">Change amount</div>
+          <div class="mp-btn ghost">Send tomorrow</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">03</span>
+      <span class="mx-state"><i class="mx-dot off"></i><span class="mx-t"><b>Account unconfirmed</b><em>&ldquo;We couldn&rsquo;t confirm this account&rdquo;</em></span></span>
+      <span class="mx-money">With you</span>
+      <span class="mx-act">Edit details</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With you</dd></div>
+          <div><dt>Action</dt><dd>Edit details</dd></div>
+        </dl>
+        <p class="mx-note spec">The failure is not the customer&rsquo;s fault, so the screen doesn&rsquo;t apologise. It points at the one field that needs changing.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill amber"><i></i>Not sent</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note amber"><b>We couldn&rsquo;t confirm this account</b>Check the account number, or pick a saved payee.</div>
+        <div class="mp-receipt">
+          <div><span>Account</span><b>•••• 4821</b></div>
+          <div><span>Name check</span><b>No match</b></div>
+          <div><span>Status</span><b>Needs checking</b></div>
+        </div>
+        <div class="mp-card">
+          <div class="hd">What you can do</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></span><span class="txt"><b>Check the number</b><span>One digit can change the bank</span></span></div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></span><span class="txt"><b>Pick a saved payee</b><span>Sara is already in your list</span></span></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">Edit details</div>
+          <div class="mp-btn ghost">Choose saved payee</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">04</span>
+      <span class="mx-state"><i class="mx-dot"></i><span class="mx-t"><b>In flight</b><em>&ldquo;Sent. Sara gets it by 11:15 PM&rdquo;</em></span></span>
+      <span class="mx-money">In transit</span>
+      <span class="mx-act">Track</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>In transit</dd></div>
+          <div><dt>Action</dt><dd>Track</dd></div>
+        </dl>
+        <p class="mx-note built">The happy path, still explicit: an arrival time and &ldquo;no action needed&rdquo;.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill"><i></i>Sent</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note plain"><b>Sara gets it by 11:15 PM</b>No action needed. We&rsquo;ll message you when it lands.</div>
+        <ul class="mp-tl">
+          <li class="done"><b>Requested</b>11:02 PM</li>
+          <li class="done"><b>Sent to her bank</b>11:04 PM</li>
+          <li class="active"><b>Arrives</b>by 11:15 PM</li>
+        </ul>
+        <div class="mp-receipt">
+          <div><span>To</span><b>Sara Al Mansoori · •••• 4821</b></div>
+          <div><span>Reference</span><b>TRF-8842</b></div>
+          <div><span>Sent</span><b>Today, 11:04 PM</b></div>
+        </div>
+        <div class="mp-toggle"><span>Notify me when it lands</span><span class="mp-switch" aria-hidden="true"></span></div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn ghost">View transfer</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">05</span>
+      <span class="mx-state"><i class="mx-dot off"></i><span class="mx-t"><b>Slower than promised</b><em>&ldquo;Taking longer than usual&rdquo;</em></span></span>
+      <span class="mx-money">In transit</span>
+      <span class="mx-act">None</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>In transit</dd></div>
+          <div><dt>Action</dt><dd>None</dd></div>
+        </dl>
+        <p class="mx-note spec">The state that generates support calls. The promise was missed, so the screen has to say what happens now, not just admit the delay.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:23</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill amber"><i></i>In transit</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note amber"><b>Taking longer than usual</b>If Sara&rsquo;s bank hasn&rsquo;t confirmed by 2:15 PM, we&rsquo;ll message you with what happens next.</div>
+        <ul class="mp-tl">
+          <li class="done"><b>Requested</b>11:02 PM</li>
+          <li class="done"><b>Sent to her bank</b>11:04 PM</li>
+          <li class="active"><b>Still confirming</b>past the 11:15 PM estimate</li>
+          <li><b>We message you</b>by 2:15 PM tomorrow</li>
+        </ul>
+        <div class="mp-card">
+          <div class="hd">What happens next</div>
+          <div class="mp-orow"><span class="txt"><b>Nothing is lost</b><span>The money is with Sara&rsquo;s bank</span></span></div>
+          <div class="mp-orow"><span class="txt"><b>No need to resend</b><span>Sending again risks a duplicate</span></span></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn ghost">View transfer</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">06</span>
+      <span class="mx-state"><i class="mx-dot"></i><span class="mx-t"><b>Unknown</b><em>&ldquo;Sara&rsquo;s bank is confirming it&rdquo;</em></span></span>
+      <span class="mx-money">In transit</span>
+      <span class="mx-act">Done</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>In transit</dd></div>
+          <div><dt>Action</dt><dd>Done</dd></div>
+        </dl>
+        <p class="mx-note built">The hero state. It names the recipient&rsquo;s bank, says the money is in transit, and commits to a time — then commits to a message if the time passes without an answer.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill amber"><i></i>In transit</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note plain"><b>No action needed</b>We&rsquo;ll know by 2:15 PM tomorrow, and you&rsquo;ll hear from us either way.</div>
+        <ul class="mp-tl">
+          <li class="done"><b>Requested</b>11:02 PM · today</li>
+          <li class="done"><b>Sent to Sara&rsquo;s bank</b>11:04 PM · today</li>
+          <li class="active"><b>Confirming with Sara&rsquo;s bank</b>started 11:06 PM</li>
+        </ul>
+        <div class="mp-receipt">
+          <div><span>To</span><b>Sara Al-Mansoori · •••• 4821</b></div>
+          <div><span>Reference</span><b>TRF-8842</b></div>
+        </div>
+        <div class="mp-card">
+          <div class="hd">What happens next</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><span class="txt"><b>If her bank confirms</b><span>You&rsquo;ll see it here, no action</span></span></div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 003.4 0"/></svg></span><span class="txt"><b>If not by 2:15 PM</b><span>We message you and hold the money</span></span></div>
+        </div>
+        <div class="mp-toggle"><span>Notify me when it lands</span><span class="mp-switch" aria-hidden="true"></span></div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn ghost">Done</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">07</span>
+      <span class="mx-state"><i class="mx-dot"></i><span class="mx-t"><b>Rejected</b><em>&ldquo;The receiving bank sent it back&rdquo;</em></span></span>
+      <span class="mx-money">Returning</span>
+      <span class="mx-act">Track return</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>Returning</dd></div>
+          <div><dt>Action</dt><dd>Track return</dd></div>
+        </dl>
+        <p class="mx-note built">A rejection that answers the only question that matters: when is it coming back?</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:31</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill red"><i></i>Returning</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note red"><b>The receiving bank sent it back</b>AED 250.00 is returning to you — by tomorrow, 6:00 PM.</div>
+        <ul class="mp-tl">
+          <li class="done"><b>Sent</b>11:04 PM</li>
+          <li class="done"><b>Rejected by her bank</b>11:31 PM</li>
+          <li class="active"><b>Returning to you</b>by tomorrow, 6:00 PM</li>
+        </ul>
+        <div class="mp-receipt">
+          <div><span>To</span><b>Sara Al Mansoori · •••• 4821</b></div>
+          <div><span>Reference</span><b>TRF-8842</b></div>
+          <div><span>Returning</span><b>AED 250.00 · by 6:00 PM</b></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">Track the return</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">08</span>
+      <span class="mx-state"><i class="mx-dot off"></i><span class="mx-t"><b>Returned</b><em>&ldquo;AED 250 is back in your account&rdquo;</em></span></span>
+      <span class="mx-money">With you</span>
+      <span class="mx-act">Send again</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With you</dd></div>
+          <div><dt>Action</dt><dd>Send again</dd></div>
+        </dl>
+        <p class="mx-note spec">The return closes the loop. Without this screen the previous one promises money the customer never sees arrive.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>6:02 PM</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill"><i></i>Back with you</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note plain"><b>Nothing was deducted</b>The transfer was rejected by the receiving bank, so the money is back in your account.</div>
+        <ul class="mp-tl">
+          <li class="done"><b>Sent</b>11:04 PM · today</li>
+          <li class="done"><b>Rejected by her bank</b>11:31 PM · today</li>
+          <li class="done"><b>Returned to you</b>6:02 PM · tomorrow</li>
+        </ul>
+        <div class="mp-receipt">
+          <div><span>Amount</span><b>AED 250.00</b></div>
+          <div><span>Returned to</span><b>Everyday · •••• 7392</b></div>
+          <div><span>Balance</span><b>AED 8,920.40</b></div>
+        </div>
+        <div class="mp-card">
+          <div class="hd">What happens next</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><b>Money is back</b><span>No support call needed</span></span><span class="right">Done</span></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">Send again</div>
+          <div class="mp-btn ghost">View receipt</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">09</span>
+      <span class="mx-state"><i class="mx-dot"></i><span class="mx-t"><b>Under review</b><em>&ldquo;Quick security check&rdquo;</em></span></span>
+      <span class="mx-money">In transit</span>
+      <span class="mx-act">See what we check</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>In transit</dd></div>
+          <div><dt>Action</dt><dd>See what we check</dd></div>
+        </dl>
+        <p class="mx-note built">A compliance hold that reassures before it explains. No accusation, no alarm colour.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill amber"><i></i>On hold</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note plain"><b>What we need from you</b>Nothing right now. AED 250.00 is released by 4:00 PM, or sooner.</div>
+        <ul class="mp-tl">
+          <li class="done"><b>Sent</b>11:04 PM · today</li>
+          <li class="active"><b>Held for a routine check</b>started 11:06 PM</li>
+          <li><b>Released to Sara</b>by 4:00 PM, or sooner</li>
+        </ul>
+        <div class="mp-card">
+          <div class="hd">What happens next</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span><span class="txt"><b>Sanctions list</b><span>A routine name and bank check</span></span></div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="txt"><b>Usually 1–2 hours</b><span>Most transfers clear sooner</span></span></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">See what we check</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">10</span>
+      <span class="mx-state"><i class="mx-dot"></i><span class="mx-t"><b>Duplicate</b><em>&ldquo;You already sent this&rdquo;</em></span></span>
+      <span class="mx-money">With recipient</span>
+      <span class="mx-act">View transfer</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With recipient</dd></div>
+          <div><dt>Action</dt><dd>View transfer</dd></div>
+        </dl>
+        <p class="mx-note built">A duplicate attempt, framed as protection rather than an error.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill"><i></i>Already sent</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note plain"><b>We didn&rsquo;t send it twice</b>The first transfer is unaffected.</div>
+        <div class="mp-card">
+          <div class="hd">What happens next</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><span class="txt"><b>Delivered to Sara</b><span>Today, 11:04 PM</span></span><span class="right">AED 250.00</span></div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><span class="txt"><b>Reference</b><span>TRF-8842</span></span><span class="right">Delivered</span></div>
+        </div>
+        <div class="mp-receipt">
+          <div><span>To</span><b>Sara Al Mansoori · •••• 4821</b></div>
+          <div><span>Amount</span><b>AED 250.00</b></div>
+          <div><span>Status</span><b>Delivered</b></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn">View transfer</div>
+          <div class="mp-btn ghost">Done</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="mx-num">11</span>
+      <span class="mx-state"><i class="mx-dot off"></i><span class="mx-t"><b>Interrupted</b><em>&ldquo;Picking up where you left off&rdquo;</em></span></span>
+      <span class="mx-money">With you, held</span>
+      <span class="mx-act">Auto</span>
+      <i class="mx-chev"></i>
+    </summary>
+    <div class="mx-panel">
+      <div>
+        <dl class="mx-facts">
+          <div><dt>Money is</dt><dd>With you, held</dd></div>
+          <div><dt>Action</dt><dd>Auto</dd></div>
+        </dl>
+        <p class="mx-note spec">The one state that isn&rsquo;t a location. A lost response isn&rsquo;t a lost payment, so the balance is held until the request can be placed.</p>
+      </div>
+      <figure class="mp" aria-hidden="true"><div class="mp-screen">
+        <div class="mp-island"></div>
+        <div class="mp-status"><span>11:06</span><span class="mp-r"><span class="mp-bars"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5a14 14 0 0118 0M6 12a9.5 9.5 0 0112 0M9.5 15.5a5 5 0 015 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><span class="mp-batt"></span></span></div>
+        <div class="mp-appbar"><span class="mp-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="mp-title">Transfer</span><span class="mp-help">?</span></div>
+        <div class="mp-hero">
+          <div class="to"><span class="av">SA</span><span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span></div>
+          <div class="amt">AED 250.00</div>
+          <div class="foot"><span class="mp-pill"><i></i>Checking</span><span class="mp-ref">TRF-8842</span></div>
+        </div>
+        <div class="mp-note plain"><b>No action needed</b>We&rsquo;re checking whether your last request reached us. Nothing has moved yet.</div>
+        <div class="mp-card">
+          <div class="hd">What happens next</div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span><span class="txt"><b>Balance is held</b><span>AED 250.00 is not counted twice</span></span></div>
+          <div class="mp-orow"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M12 7v5l3 2"/></svg></span><span class="txt"><b>Check ends by 11:12 PM</b><span>We&rsquo;ll place it automatically</span></span></div>
+        </div>
+        <div class="mp-receipt">
+          <div><span>Last step</span><b>Confirm and send</b></div>
+          <div><span>Reached us</span><b>Not confirmed yet</b></div>
+        </div>
+        <div class="mp-support"><span>Need help with this transfer?</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></svg>Chat with us</b></div>
+<div class="mp-actions">
+          <div class="mp-btn ghost">Done</div>
+        </div>
+      </div></figure>
+    </div>
+  </details>
+
+</div>
+<p class="small" style="margin-top:14px"><b style="color:var(--signal-ink)">&#9679;</b> Built and interactive in the prototype below. <b style="color:var(--mid)">&#9675;</b> Specified only.</p>
+
+    </div>
+  </section>
+
+  <section class="cs" id="prototype">
+    <div class="wrap">
+      <div class="cs-label"><b>05</b><span>The prototype</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">Six states. One rule: name the money, and commit to a time.</h2>
+        <p class="body">Click through the states. Each one states the amount, where it is, and what happens next — or says explicitly that nothing is needed.</p>
+      </div>
+
+      <div class="proto">
+        <div class="stage">
+          <div class="phone" role="group" aria-label="Interactive concept prototype of a bank transfer failure flow">
+            <div class="phone__screen">
+              <div class="statusbar">
+                <span>11:06</span>
+                <span class="icons"><span class="dot"></span><i></i></span>
+              </div>
+
+              <div class="appnav">
+                <span class="side" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+                </span>
+                <span class="title">Transfer</span>
+                <span class="side" aria-hidden="true"></span>
+              </div>
+
+              <div class="screen is-on" data-state="1">
+                <div class="status amber"><i></i>Not sent</div>
+                <div class="recipient">
+                  <span class="av">SA</span>
+                  <span class="who"><b>Sara Al Mansoori</b><span>•••• 4821</span></span>
+                </div>
+                <div class="amount"><span class="cur">AED</span>250.00</div>
+                <div class="note amber" style="margin-top:18px">
+                  <b>You’re AED 42 short</b>
+                  Nothing has been sent. Add money, or send a smaller amount.
+                </div>
+                <div class="balance"><span>Available</span><b>AED 208.00</b></div>
+                <div class="actions">
+                  <button class="app-btn primary">Add money</button>
+                  <button class="app-btn ghost">Send less</button>
+                </div>
+              </div>
+
+              <div class="screen" data-state="2">
+                <div class="status"><i></i>Sent</div>
+                <h3>Sara gets it by 11:15 PM</h3>
+                <p class="sub">No action needed. We’ll message you when it lands.</p>
+                <div class="amount"><span class="cur">AED</span>250.00</div>
+                <ul class="timeline" style="margin-top:22px">
+                  <li class="done"><b>Requested</b><span>11:02 PM</span></li>
+                  <li class="done"><b>Sent to her bank</b><span>11:04 PM</span></li>
+                  <li class="active"><b>Arrives</b><span>by 11:15 PM</span></li>
+                </ul>
+                <div class="actions">
+                  <button class="app-btn ghost">View transfer</button>
+                </div>
+              </div>
+
+              <div class="screen" data-state="3">
+                <div class="status amber"><i></i>In transit</div>
+                <h3>Sara’s bank is confirming it</h3>
+                <div class="amount" style="margin-top:14px"><span class="cur">AED</span>250.00<small>in transit</small></div>
+                <p class="eta-line"><b>No action needed.</b> We'll know by 2:15 PM tomorrow — and you'll hear from us by then either way.</p>
+
+                <div class="receipt">
+                  <div><span>To</span><b>Sara Al-Mansoori · •••• 4821</b></div>
+                  <div><span>Reference</span><b>TRF-8842</b></div>
+                </div>
+
+                <ul class="timeline">
+                  <li class="done"><b>Requested</b><span>11:02 PM · today</span></li>
+                  <li class="done"><b>Sent to Sara’s bank</b><span>11:04 PM · today</span></li>
+                  <li class="active"><b>Confirming with Sara’s bank</b><span>started 11:06 PM</span></li>
+                </ul>
+
+                <div class="toggle-row">
+                  <span>Notify me when it lands</span>
+                  <i class="switch" aria-hidden="true"></i>
+                </div>
+
+                <div style="margin-top:auto"></div>
+                <div class="actions">
+                  <button class="app-btn ghost">Done</button>
+                  <button class="text-link">Report a problem</button>
+                </div>
+              </div>
+
+              <div class="screen" data-state="4">
+                <div class="status red"><i></i>Returned</div>
+                <h3>The receiving bank sent it back.</h3>
+                <p class="sub">The account may be closed. AED 250.00 is on its way back — by tomorrow, 6:00 PM.</p>
+                <div class="amount"><span class="cur">AED</span>250.00</div>
+                <ul class="timeline" style="margin-top:20px">
+                  <li class="done"><b>Sent</b><span>11:04 PM</span></li>
+                  <li class="done"><b>Rejected by her bank</b><span>11:31 PM</span></li>
+                  <li class="active"><b>Returning to you</b><span>by tomorrow, 6:00 PM</span></li>
+                </ul>
+                <div style="margin-top:auto"></div>
+                <div class="actions">
+                  <button class="app-btn primary">Track the return</button>
+                </div>
+              </div>
+
+              <div class="screen" data-state="5">
+                <div class="status amber"><i></i>On hold</div>
+                <h3>Quick security check.</h3>
+                <p class="sub">Nothing is wrong with your account. AED 250.00 is held with us and will be released by 4:00 PM, or sooner.</p>
+                <div class="note plain">
+                  <b>What we need from you</b>
+                  Nothing right now. We’ll only ask if the check needs more.
+                </div>
+                <ul class="timeline" style="margin-top:18px">
+                  <li class="done"><b>Sent</b><span>11:04 PM · today</span></li>
+                  <li class="active"><b>Held for a routine check</b><span>started 11:06 PM</span></li>
+                  <li class="future"><b>Released to Sara</b><span>by 4:00 PM, or sooner</span></li>
+                </ul>
+                <div style="margin-top:auto"></div>
+                <div class="actions">
+                  <button class="app-btn primary">See what we check</button>
+                  <button class="app-btn ghost">Contact us</button>
+                </div>
+              </div>
+
+              <div class="screen" data-state="6">
+                <div class="status"><i></i>Already sent</div>
+                <h3>You already sent this.</h3>
+                <p class="sub">AED 250.00 to Sara went through at 11:04 PM. We didn’t send it twice.</p>
+                <div class="recipient">
+                  <span class="av">SA</span>
+                  <span class="who"><b>Sara Al Mansoori</b><span>AED 250.00 · 11:04 PM · sent</span></span>
+                </div>
+                <div class="note plain">This screen appears when a second send is attempted within two minutes of the first. The first transfer is unaffected.</div>
+                <div style="margin-top:auto"></div>
+                <div class="actions">
+                  <button class="app-btn primary">View transfer</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="proto-side">
+          <div class="switcher" role="group" aria-label="Prototype states">
+            <button type="button" data-go="1" aria-pressed="true">01 · Short<b>Nothing sent</b></button>
+            <button type="button" data-go="2" aria-pressed="false">02 · Sent<b>On time</b></button>
+            <button type="button" data-go="3" aria-pressed="false">03 · Limbo<b>We’re checking</b></button>
+            <button type="button" data-go="4" aria-pressed="false">04 · Rejected<b>Coming back</b></button>
+            <button type="button" data-go="5" aria-pressed="false">05 · Review<b>Security check</b></button>
+            <button type="button" data-go="6" aria-pressed="false">06 · Duplicate<b>Not sent twice</b></button>
+          </div>
+
+          <div class="proto-caption">
+            <span class="mono">Reading</span>
+            <p id="proto-note">The pre-flight check. Nothing left the account, and the screen says so before asking for anything.</p>
+          </div>
+
+          <div class="map" aria-live="polite">
+            <span class="mono">Where the money is</span>
+            <div class="map-zones">
+              <div data-zone="you" class="is-on">With you</div>
+              <div data-zone="transit">In transit</div>
+              <div data-zone="recipient">With recipient</div>
+              <div data-zone="returning">Returning</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>06</b><span>The version I rejected</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">Two versions I rejected: theirs, and mine.</h2>
+        <p class="body">This is what most banks ship. It answers “did it work?” and nothing else. Then it tells you to try again, which is how people send the same payment twice.</p>
+      </div>
+      <div class="v1">
+        <div class="v1-phone">
+          <div class="v1-screen">
+            <div style="padding:26px 16px">
+              <div class="mono" style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#6B6B60">TRANSFER</div>
+              <div style="font-family:'Inter Tight',sans-serif;font-size:30px;font-weight:600;margin-top:8px">AED 250.00</div>
+              <div style="font-size:12px;color:#6d6a5e;margin-top:4px">to Sara Al Mansoori</div>
+            </div>
+            <div class="v1-toast">Transfer failed. Please try again.</div>
+          </div>
+        </div>
+        <div>
+          <ul class="v1-list">
+            <li>There’s no amount and no location, so the user can’t tell whether the money left.</li>
+            <li>“Please try again” invites a double send. The most common support outcome is a duplicate payment.</li>
+            <li>Nothing says when it will be resolved or who is doing it.</li>
+          </ul>
+          <p class="note-line">Replacing it meant one rule: a failure screen is not allowed to be vague about money.</p>
+        </div>
+      </div>
+
+      <div class="rej" style="margin-top:40px">
+        <div>
+          <h3 class="rej-h">The version I drew first</h3>
+          <p class="body">The red toast was easy to reject. It belonged to someone else.</p>
+          <p class="body">The first version of the limbo screen was harder, because it was mine. It was a progress bar: three stages, filling left to right, with “checking with the bank” underneath. It looked honest. It was the same lie as the spinner — it implied somebody knew something nobody did. The bank knew two things: the money had left, and it had not arrived. The bar was dressing that up as information.</p>
+          <p class="body">So I dropped it and kept the two facts. What replaced it names the recipient’s bank, gives a time, and says what happens when that time passes.</p>
+          <p class="body">That is the difference between the two rejections. The toast failed because it hid the money. Mine failed because it invented a timeline. Both fail the same test: if a screen can’t say where the money is, it is filling space.</p>
+        </div>
+        <div>
+          <figure class="mk"><div class="mk-scr">
+            <div class="mk-bar"><span>11:06</span><i></i></div>
+            <div class="mk-pill amber"><i></i>In transit</div>
+            <div class="mk-h">Checking with the bank</div>
+            <div class="mk-amt"><span>AED</span>250.00</div>
+            <div class="bar"><span class="bar-fill"></span></div>
+            <div class="bar-labels"><span>Sent</span><span>Checking</span><span>Confirmed</span></div>
+            <div class="mk-sp"></div>
+            <div class="mk-btn flat">Please wait</div>
+          </div></figure>
+          <p class="mk-cap"><b>Rejected.</b> The bar promises a duration. The bank only knew the money was somewhere between sent and received.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>07</b><span>What I’d measure</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">The test is whether someone can say where their money is in ten seconds.</h2>
+        <p class="body">This is a concept, so there are no shipped results and I’m not going to invent any. Here is the protocol I’d run, and the numbers I’d hold the design to.</p>
+        <p class="body"><strong>Task, 3–5 participants:</strong> “A transfer to Sara didn’t arrive. Using this screen, tell me where your money is and what you should do next.”</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>&lt; 10 s</b><span>Time to a correct answer, from the state rendering</span></div>
+        <div class="metric"><b>0</b><span>Participants who would resend the payment</span></div>
+        <div class="metric"><b>0</b><span>Participants who would contact support instead of waiting</span></div>
+      </div>
+      <div class="narrow" style="margin-top:26px">
+        <p class="body"><strong>Instrumented in production:</strong> support contacts within 24h of a failed transfer (target -30%), duplicate-send rate, and 30-day repeat-send rate as the behavioural trust proxy. The one that would catch this design failing is the promise-kept rate: of every screen that named a time, the share where the customer got an answer or a message before it. Target 100%. Anything less means the design is writing deadlines the business cannot hold, which is the exact failure the rest of this page argues against.</p>
+        <p class="body">What would prove me wrong: if support contacts don’t move, then speed was the problem and I designed the wrong thing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-label"><b>08</b><span>What I couldn’t do</span></div>
+      <div class="narrow">
+        <h2 class="cs-h">The limits, stated plainly.</h2>
+        <p class="body">No client access, and no interviews. The evidence is public complaints, which are self-selected and skew negative. I had no access to real KYC behaviour, fraud thresholds or support SLAs, so the review state is designed from public policy language.</p>
+        <p class="body">The other limit is the time itself. Telling someone by 2:15 is support work, and it costs nothing. Returning the money by 2:15 means crediting them before we know where the payment is, which is a treasury decision, not a copy one. So the screen only promises a return where we are the one holding the money. Where the answer depends on another bank, it promises a deadline and a message. I would rather ship the promise operations can keep than the one that reads best.</p>
+        <p class="body">With a real team, the next move is to instrument the failure moment. The honest test is whether fewer people call support not knowing what happened to their money.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="contact wrap" id="contact" aria-labelledby="h-contact">
+    <p class="num">Contact</p>
+    <p class="contact-role"><strong>Joemar Maribujoc</strong> &middot; Senior Product Designer, UX &amp; UI</p>
+    <h2 id="h-contact">Available for remote work worldwide.<br>Abu Dhabi, GMT+4.</h2>
+    <div class="contact-links">
+      <a href="mailto:joemar.maribujoc@gmail.com">joemar.maribujoc@gmail.com</a>
+      <a href="../../cv.pdf?v=2">CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/joemarmaribujoc">LinkedIn</a>
+      <a href="../../index.html#concepts">&larr; All work</a>
+    </div>
+    <p class="fine">Where's my money? is a self-initiated product design concept from 2026, not client work and not affiliated with any bank. Game titles and marks belong to their owners. Work shown for portfolio use.</p>
+  </section>
+
+</main>
+<!-- Where's my money? prototype: state switcher and matrix accordion, scoped to #limbo -->
+<script>
+(function(){
+  var notes = {
+    1: 'The pre-flight check. Nothing left the account, and the screen says so before asking for anything.',
+    2: 'The happy path, still explicit: an arrival time and “no action needed”.',
+    3: 'The hero state. It names the recipient’s bank, says the money is in transit, and commits to a time — then commits to a message if the time passes without an answer.',
+    4: 'A rejection that answers the only question that matters: when is it coming back?',
+    5: 'A compliance hold that reassures before it explains. No accusation, no alarm colour.',
+    6: 'A duplicate attempt, framed as protection rather than an error.'
+  };
+  var zones = {1:'you', 2:'transit', 3:'transit', 4:'returning', 5:'transit', 6:'recipient'};
+
+  var screens = document.querySelectorAll('#limbo .screen');
+  var buttons = document.querySelectorAll('#limbo [data-go]');
+  var noteEl = document.getElementById('proto-note');
+  var zoneEls = document.querySelectorAll('#limbo .map-zones div');
+
+  function show(n){
+    screens.forEach(function(s){ s.classList.toggle('is-on', s.dataset.state === String(n)); });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.go === String(n))); });
+    if (noteEl) noteEl.textContent = notes[n] || '';
+    zoneEls.forEach(function(z){ z.classList.toggle('is-on', z.dataset.zone === zones[n]); });
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ show(parseInt(b.dataset.go, 10)); });
+  });
+
+  var limbo = document.getElementById('limbo');
+  var proto = document.getElementById('prototype');
+  document.addEventListener('keydown', function(e){
+    if (!limbo || !proto) return;
+    var r = proto.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key >= '1' && e.key <= '6') show(parseInt(e.key, 10));
+  });
+})();
+
+
+/* DRAFT: snappy accordion open/close */
+(function(){
+  var rows = document.querySelectorAll('#limbo .mx details');
+  if (!rows.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  rows.forEach(function(d){
+    var sum = d.querySelector('summary');
+    var panel = d.querySelector('.mx-panel');
+    if (!sum || !panel) return;
+
+    sum.addEventListener('click', function(e){
+      e.preventDefault();
+      if (reduce) { d.open = !d.open; return; }
+
+      if (d._a) { d._a.cancel(); d._a = null; }
+
+      panel.style.overflow = 'hidden';
+      var h = panel.offsetHeight;
+
+      if (!d.open) {
+        d.open = true;
+        var open = panel.animate(
+          [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }],
+          { duration: 230, easing: 'cubic-bezier(.2,.9,.25,1)' }
+        );
+        d._a = open;
+        open.onfinish = open.oncancel = function(){
+          panel.style.overflow = '';
+          panel.style.height = '';
+          d._a = null;
+        };
+      } else {
+        var close = panel.animate(
+          [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 170, easing: 'cubic-bezier(.4,0,.7,.2)' }
+        );
+        d._a = close;
+        close.onfinish = close.oncancel = function(){
+          d.open = false;
+          panel.style.overflow = '';
+          d._a = null;
+        };
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
+

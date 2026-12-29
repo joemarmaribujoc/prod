@@ -155,6 +155,12 @@ h1 {
   margin-bottom: var(--s2);
 }
 
+.byline {
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  margin: 0 0 var(--s3);
+}
+
 .lede {
   font-size: var(--fs-base);
   color: var(--muted);
