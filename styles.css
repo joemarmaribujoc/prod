@@ -411,7 +411,7 @@ h2 {
 
 .contact h2 {
   margin: 10px 0 28px;
-  max-width: 22ch;
+  max-width: none;
 }
 
 .contact-links {
