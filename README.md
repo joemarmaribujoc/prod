@@ -58,14 +58,18 @@ Deployed on 29 December 2026 with Wrangler 4.177.0 (version
 - https://www.joemarmaribujoc.com/prod/work/shop-revamp-research/
 - https://www.joemarmaribujoc.com/prod/case-study/case01
 
+Deployed again on 30 December 2026 (First deposit, home card, palette lab; commit `6756583`, Worker version `aaf3de50-7412-4a9b-81c7-9162824fcb37`). Added to the live list:
+
+- https://www.joemarmaribujoc.com/prod/work/first-deposit/
+- https://www.joemarmaribujoc.com/prod/work/first-deposit/palettes.html (lab, `noindex`, not linked from the home page)
+
 Redeploy after any change with `npx wrangler deploy` from this folder.
 
-### Pending (built 30 December 2026, not committed or deployed yet)
+### First deposit and campaigns (30 December 2026, deployed)
 
-- `work/campaigns/`, `assets/ux/concept-campaigns.jpg`: Campaigns case study ported from `/pd/work/campaigns.html` (Winterfest 2025 and Assassin's Creed), with its images, `style.css` and `campaigns.js`. Home page: Case Studies lede now says three writes; that grid is `.pcards.three` with a third `Campaigns` card linking to `work/campaigns/`. Footer and closing copy read "Senior Product Designer, UX & UI". Delete nothing here before deploying.
+- `work/campaigns/`, `assets/ux/concept-campaigns.jpg`: Campaigns case study ported from `/pd/work/campaigns.html` (Winterfest 2025 and Assassin's Creed), with its images, `style.css` and `campaigns.js`. Home page: Case Studies lede now says three writes; that grid is `.pcards.three` with a third `Campaigns` card linking to `work/campaigns/`. Footer and closing copy read "Senior Product Designer, UX & UI". These files were still untracked in git when the First deposit commit landed; commit them separately.
 - `index.html`: Product Concepts lede now says four projects; the grid is `.pcards` (2 × 2) instead of `.pcards.three`, with the First deposit card fourth.
-- `work/first-deposit/` and `assets/ux/concept-deposit.jpg`: new files listed above.
+- `work/first-deposit/` and `assets/ux/concept-deposit.jpg`: new files listed above. Default palette T1 Pine & Lime; Geist type; default Expo Snack `280YjfoV9bxt0JVEb_ih4`.
 - Edit the text in `work/first-deposit/index.html` section 03 if Joemar changes the build during his phone review. The Snack link in the page can be refreshed with `snack/publish-snack.js` in the Tabadulat pack.
-- After deploy, add to the live list above: https://www.joemarmaribujoc.com/prod/work/first-deposit/
 - Palette lab for First deposit (30 December 2026, review only, not linked from the home page): `work/first-deposit/palettes.html` (Blue Warm `?palette=w`, Blue Calm `?palette=c`, Palette A `?palette=a`, Palette B `?palette=b`, Tabadulat directions `?palette=t1`–`t5`; all live iframes), images in `work/first-deposit/palettes/` (`blue-options.png`, `tabadulat-5.png`, `type-geist-before-after.png`, `compare-*.png`, `brand-tabadulat-*.png`) and single captures in `work/first-deposit/shots/palettes/palette-<key>-<state>.png`. `phone.html` reads palette variables: defaults in `:root` are the current QARIB palette; `html[data-palette="..."]` blocks hold each option. Expo Snacks: default T1 `280YjfoV9bxt0JVEb_ih4`, QARIB archive `uPq7RkaXQSG5d3fMlc2F9`, Blue Warm `fCHfZUUhb2omCFZmBPWXd`, Blue Calm `J1wj-bYjBtyJAcKC4pqJD`, A/T4 `6drueSf5HoH-C7BovwglF`, B `6FcQ2OKEX2UBcLJ50gZLZ`, T1 variant `UJT6TNaB4IP46fibrNGIP`, T2 `k70_p3Rk2V7UAYAOHr_Ga`, T3 `C7T0JLEswkERQFFgKiRdQ`, T5 `CQCZHW2smZW7M4b3Cwbsx`. **T1 Pine & Lime was chosen on 30 December 2026** and is the default in `App.js`, `phone.html` (`:root`), the case page gallery shots and the home-card thumbnail; the QARIB original is kept as `App-QARIB.js` and `?palette=q`.
 - Type, 30 December 2026: every First deposit preview, comparison image, gallery shot, home-card thumbnail and Expo Snack build now uses **Geist** (Vercel, SIL OFL 1.1). `work/first-deposit/fonts/` holds the self-hosted variable woff2 files (latin and latin-ext, 29 KB and 16.5 KB) and `OFL.txt`; `phone.html` declares `@font-face` and leads its `--stack` with `"Geist"`. First deposit pages other than the phone preview and lab keep the `/prod` house style. The lab page header and the case page sections 02, 04 and the Stack fact were updated for the new type and packages. Keep `fonts/` in the folder when deploying.
