@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d0d">
+<title>First deposit: palette lab (blue pick + five Tabadulat directions) - Joemar Maribujoc</title>
+<meta name="description" content="Review page: the First deposit screen in blue and teal, plus five palette directions built from Tabadulat's live brand. Interactive previews and Expo Snack links.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  .pl-wrap { max-width: 1400px; margin: 0 auto; padding: 0 28px 90px; }
+  .pl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 26px 0 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .pl-top a { color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .pl-top a:hover, .pl-top a:focus-visible { color: var(--accent); border-color: var(--accent); }
+  .pl-head { padding: 30px 0 26px; }
+  .pl-kicker { margin: 0 0 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .pl-head h1 { margin: 0 0 18px; max-width: 15ch; font-size: clamp(44px, 6.6vw, 96px); line-height: .9; text-transform: uppercase; }
+  .pl-head p { margin: 0 0 10px; max-width: 78ch; font-size: 16.5px; line-height: 1.6; color: var(--muted); }
+  .pl-head p strong { color: var(--ink); font-weight: 600; }
+  .pl-sec { margin-top: 46px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .pl-sec > h2 { margin: 0 0 12px; font-family: var(--display); font-size: clamp(30px, 3.6vw, 50px); line-height: .98; text-transform: uppercase; color: var(--ink); }
+  .pl-sec > p { margin: 0 0 26px; max-width: 84ch; font-size: 16px; line-height: 1.62; color: var(--muted); }
+  .pl-sec > p strong { color: var(--ink); font-weight: 600; }
+
+  .pl-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
+  .pl-grid5 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .pl-card { background: #111214; border: 1px solid var(--line); padding: 22px 22px 24px; }
+  .pl-card.is-pick { border-top: 2px solid var(--accent); }
+  .pl-card .pl-tag { margin: 0 0 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .pl-card.is-current .pl-tag { color: var(--muted); }
+  .pl-card h3 { margin: 0 0 10px; font-family: var(--display); font-size: 34px; line-height: .98; text-transform: uppercase; color: var(--ink); }
+  .pl-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .pl-swatches li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px 5px 6px; border: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink); background: #0D0E0F; }
+  .pl-swatches i { display: block; width: 22px; height: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); }
+  .pl-note { margin: 0 0 16px; font-size: 14px; line-height: 1.58; color: var(--muted); }
+  .pl-note b { color: var(--ink); font-weight: 600; }
+  .pl-phone { width: 100%; max-width: 390px; margin: 0 auto 16px; padding: 9px; border-radius: 42px; background: #17181A; border: 1px solid #2C2D31; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .pl-phone iframe { display: block; width: 100%; height: 720px; border: 0; border-radius: 33px; background: #F4EFE4; }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pl-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 10px 14px; border: 1px solid var(--line); color: var(--ink); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .pl-btn:hover, .pl-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+  .pl-btn.is-solid { background: var(--accent); border-color: var(--accent); color: #0B0B0C; font-weight: 600; }
+  .pl-btn.is-solid:hover, .pl-btn.is-solid:focus-visible { background: #E4FF7A; color: #0B0B0C; }
+  .pl-figure { margin: 28px 0 0; }
+  .pl-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .pl-figure figcaption { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; line-height: 1.7; text-transform: uppercase; color: var(--muted); }
+  .pl-refs { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 22px 0 0; padding: 16px 18px; border: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
+  .pl-refs b { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--ink); margin-right: 4px; }
+  .pl-refs a { color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .pl-refs a:hover, .pl-refs a:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+  /* brand panel */
+  .pl-brand { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 30px; align-items: start; }
+  .pl-brand-copy { margin: 0; padding: 0; list-style: none; }
+  .pl-brand-copy li { padding: 13px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .pl-brand-copy li:last-child { border-bottom: 1px solid var(--line); }
+  .pl-brand-copy b { color: var(--ink); font-weight: 600; }
+  .pl-brand-copy code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+  .pl-brand-shots { display: grid; gap: 16px; }
+  .pl-brand-shots figure { margin: 0; background: #111214; border: 1px solid var(--line); }
+  .pl-brand-shots img { display: block; width: 100%; height: auto; }
+  .pl-brand-shots figcaption { padding: 10px 14px 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--line); }
+  .pl-brand-shots figcaption b { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 500; display: block; margin-bottom: 3px; }
+
+  .pl-reco { margin: 30px 0 0; padding: 26px 28px; background: #111214; border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  .pl-reco h3 { margin: 0 0 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--accent); }
+  .pl-reco p { margin: 0 0 12px; font-size: 16px; line-height: 1.62; color: var(--ink); max-width: 92ch; }
+  .pl-reco p:last-child { margin-bottom: 0; }
+  .pl-reco p span { color: var(--muted); }
+  .pl-reco-picks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .pl-pick { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+  .pl-pick i { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); }
+  .pl-pick b { color: var(--accent); font-weight: 600; }
+
+  .pl-table-wrap { margin-top: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pl-table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 14px; }
+  .pl-table th, .pl-table td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+  .pl-table th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+  .pl-table td { color: var(--muted); }
+  .pl-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  @media (max-width: 1180px) { .pl-grid5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 980px) { .pl-brand { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .pl-grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .pl-grid5 { grid-template-columns: 1fr; } .pl-wrap { padding: 0 18px 60px; } .pl-phone iframe { height: 700px; } .pl-reco { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+
+<div class="pl-wrap">
+  <div class="pl-top">
+    <a href="index.html">&larr; First deposit case page</a>
+    <span>Review page &middot; palette lab &middot; not linked from the home page</span>
+  </div>
+
+  <header class="pl-head">
+    <p class="pl-kicker">First deposit &middot; palette lab &middot; 30 December 2026</p>
+    <h1>What colour should this screen be?</h1>
+    <p><strong>Part 1</strong> takes your pick: the screenshot palette, blue <code>#0D47A1</code>, teal <code>#00BFA5</code>, yellow <code>#FFD700</code>, in the feel of the current QARIB screen. Two readings of that are built and live below. <strong>Part 2</strong> looks at what Tabadulat's brand actually is on their live site, then puts five palette directions for them on the same screen. Every preview is interactive: press Deposit.</p>
+    <p><strong>Type:</strong> every option on this page, every comparison image and every Expo Snack build now uses <strong>Geist</strong> (Vercel, SIL OFL 1.1). It is self-hosted in <code>fonts/</code> for the web mirror and loaded with <code>@expo-google-fonts/geist</code> in React Native. The before / after image is below the introduction; the page around the previews keeps the /prod house style.</p>
+    <p><strong>Decision, 30 December 2026:</strong> T1 Pine &amp; Lime was chosen. It is now the default on the case page, the home card, <code>phone.html</code> and the main Expo Snack. The other palettes stay on this page for comparison; the QARIB original remains available as <code>phone.html?palette=q</code>.</p>
+  </header>
+
+  <figure class="pl-figure" style="margin-top:0">
+    <a href="palettes/type-geist-before-after.png" target="_blank" rel="noopener"><img src="palettes/type-geist-before-after.png" width="1260" height="1790" alt="Before and after: the First deposit screen in the system UI font and in Geist, for step 1 and the landed state, current QARIB palette." loading="lazy"></a>
+    <figcaption>Type: the system UI font the concept started with (left) and Geist (right) &mdash; current QARIB palette, step 1 and landed</figcaption>
+  </figure>
+
+  <!-- ===================== 1. BLUE PICK ===================== -->
+  <section class="pl-sec" id="blue" aria-labelledby="h-blue">
+    <h2 id="h-blue">1 &middot; The blue pick: the screenshot colours, in the feel of the current screen</h2>
+    <p>What made the current QARIB version feel the way it does is mostly three things: a <strong>warm paper ground</strong> instead of cold white, a <strong>deep single-colour card</strong>, and <strong>one loud accent reserved for the money moment</strong>, with the chip kept in ink. <strong>Blue Warm</strong> keeps all three and swaps in your colours: paper stays, the chip stays ink, the card goes blue, the Deposit button and the landing dot go yellow, teal takes the status details. <strong>Blue Calm</strong> is the other reading: Palette B's calmer structure, with the action on teal and no yellow at all.</p>
+
+    <div class="pl-grid2">
+      <article class="pl-card is-pick" aria-labelledby="p-w">
+        <p class="pl-tag">Blue Warm &middot; QARIB feel &middot; screenshot colours</p>
+        <h3 id="p-w">Blue Warm</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0D47A1"></i>#0D47A1 Primary</li>
+          <li><i style="background:#00BFA5"></i>#00BFA5 Secondary</li>
+          <li><i style="background:#FFD700"></i>#FFD700 Accent</li>
+          <li><i style="background:#F4EFE4"></i>#F4EFE4 Paper</li>
+          <li><i style="background:#0E1B33"></i>#0E1B33 Ink</li>
+        </ul>
+        <p class="pl-note"><b>What changed from Palette A:</b> the background goes back to warm paper #F4EFE4, the selected chip stays navy ink instead of blue, labels warm to #857F74. <b>What stays:</b> blue success card, yellow Deposit button and yellow dot, teal step 2, kicker, instant tag and fee. Deep blue on warm paper with a yellow action is a rarer, more crafted pairing than blue on cool white.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=w" title="First deposit preview, Blue Warm: warm paper, blue card, yellow action and dot, teal status" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn is-solid" href="https://snack.expo.dev/fCHfZUUhb2omCFZmBPWXd" target="_blank" rel="noopener">Open Blue Warm in Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/blue-options.png" target="_blank" rel="noopener">Blue comparison image</a>
+        </div>
+      </article>
+
+      <article class="pl-card is-pick" aria-labelledby="p-c">
+        <p class="pl-tag">Blue Calm &middot; Palette B's feel &middot; blue and teal</p>
+        <h3 id="p-c">Blue Calm</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0D47A1"></i>#0D47A1 Primary</li>
+          <li><i style="background:#00BFA5"></i>#00BFA5 Secondary</li>
+          <li><i style="background:#F0F6FA"></i>#F0F6FA Ground</li>
+          <li><i style="background:#0B1B36"></i>#0B1B36 Ink</li>
+        </ul>
+        <p class="pl-note"><b>The other reading:</b> keep B's calm two-colour structure but in blue and teal. Clean cool ground, white cards, blue success card, and teal doing the action work: Deposit button, dot, step 2, kicker, instant tag and fee. No yellow. Quieter than Warm, closer to a modern banking app, and the teal button with dark text stays well above contrast.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=c" title="First deposit preview, Blue Calm: cool ground, blue card, teal action and dot" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn is-solid" href="https://snack.expo.dev/J1wj-bYjBtyJAcKC4pqJD" target="_blank" rel="noopener">Open Blue Calm in Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/blue-options.png" target="_blank" rel="noopener">Blue comparison image</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="pl-refs">
+      <b>Also on file</b>
+      <span>Palette A, cool ground <a href="phone.html?palette=a" target="_blank" rel="noopener">live preview</a> &middot; <a href="https://snack.expo.dev/6drueSf5HoH-C7BovwglF" target="_blank" rel="noopener">Expo Snack</a></span>
+      <span>QARIB original (archive) <a href="phone.html?palette=q" target="_blank" rel="noopener">live preview</a> &middot; <a href="https://snack.expo.dev/uPq7RkaXQSG5d3fMlc2F9" target="_blank" rel="noopener">Expo Snack</a></span>
+      <span>Chosen T1 (now the default) <a href="phone.html" target="_blank" rel="noopener">live preview</a> &middot; <a href="https://snack.expo.dev/280YjfoV9bxt0JVEb_ih4" target="_blank" rel="noopener">Expo Snack</a></span>
+    </div>
+
+    <figure class="pl-figure">
+      <a href="palettes/blue-options.png" target="_blank" rel="noopener"><img src="palettes/blue-options.png" width="1360" height="1466" alt="Four palettes side by side on the First deposit screen, step 1 and landed: Current QARIB, Blue Warm, Blue Calm and Palette A." loading="lazy"></a>
+      <figcaption>Current QARIB &middot; Blue Warm &middot; Blue Calm &middot; Palette A (cool) &mdash; step 1 and the landed state</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== 2. TABADULAT BRAND ===================== -->
+  <section class="pl-sec" id="brand" aria-labelledby="h-brand">
+    <h2 id="h-brand">2 &middot; If I were Tabadulat: what their brand actually is</h2>
+    <p>I read their live site on 30 December 2026: the home page, the CSS it loads, the logo files and the Open Graph share card. They already have a clear palette and a point of view, and it is <strong>not</strong> the green-and-gold of classic Islamic finance.</p>
+
+    <div class="pl-brand">
+      <ul class="pl-brand-copy">
+        <li><b>Deep pine is the anchor.</b> <code>#0F5248</code> in the logo mark, the Download App pill, buttons and dark panels, with darker <code>#12332A</code> and <code>#0D241D</code> for depth, and the mid greens <code>#17685A</code> and <code>#019258</code> in the app.</li>
+        <li><b>Lime is the spark.</b> <code>#C3F53C</code> on the hero's Download App button, the shield check icons under the hero and highlight pills. It is used sparingly, so it reads as optimism and momentum rather than noise.</li>
+        <li><b>Grounds are fresh, not cream.</b> <code>#F8FCF8</code> off-white, white cards, and soft mint chips <code>#E9F9DF</code> in the app UI. The screenshot of their home page shows it: clean white-and-mint interface, green toggles, lime only for action.</li>
+        <li><b>Type and shape.</b> Webflow loads <code>Outfit</code> for display and <code>Sora</code> for body, with <code>IBM Plex Sans Arabic</code> for Arabic. Headlines are heavy and tight, the logo is a square geometric mark with Arabic and Latin wordmarks, buttons are full pills, and a lime star is used as a trust cue.</li>
+        <li><b>The motifs are geometric.</b> Their Open Graph card runs a subtle lattice pattern across deep green, with the lime shield icons above the headline. It reads modern, confident and quietly religious: halal investing that looks like a product, not a pamphlet.</li>
+        <li><b>What is not there.</b> No gold, no navy, no terracotta, no gradients. The palette is short on purpose: one dark green, one lime, one white, one ink. The JD says a new identity is rolling out, so this is the baseline a new palette has to respect or deliberately replace.</li>
+      </ul>
+
+      <div class="pl-brand-shots">
+        <figure>
+          <img src="palettes/brand-tabadulat-home.png" width="1440" height="1000" alt="Tabadulat.com home page hero: deep green photographic field, white headline, lime Download App pill, white app screenshot with dark green toggles." loading="lazy">
+          <figcaption><b>Tabadulat.com home, 30 Dec 2026</b>Deep green hero, white headline, lime pill for Download App, white pill for See How It Works, lime shield icons under the fold.</figcaption>
+        </figure>
+        <figure>
+          <img src="palettes/brand-tabadulat-og.png" width="1200" height="630" alt="Tabadulat Open Graph share card: deep pine green with a subtle geometric lattice pattern, white wordmark and headline, lime icons, phone showing a stock screen." loading="lazy">
+          <figcaption><b>Their Open Graph share card</b>Lattice pattern on deep pine, lime icon row, white bold headline, clean white app screen with green accents.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="pl-reco" aria-label="My recommendation as Tabadulat">
+      <h3>My recommendation, if I were Tabadulat</h3>
+      <p><b>I would not move the product to blue.</b> <span>Deep pine plus lime is already distinctive, and it does something blue cannot: it says halal and ethical on sight without the olive-and-gold cliché. The lime is the modern part; most Islamic finance apps stop at dark green, and the lime is what makes Tabadulat feel like a 2026 product. Dropping the green would throw away the equity they just built.</span></p>
+      <p><b>I would use T2 for the app.</b> <span>Pine #0F5248 stays the anchor. Lime #C3F53C is treated as a highlighter for one action at a time, never as body text or a large background. Surfaces warm to paper #F4EFE4 with dark ink #14231F and an ink chip, because money screens feel calmer on paper than on clinical white, and a small gold dot gives the landing moment a second, quieter note. It is their brand, but it feels like a private bank instead of a promo page. T1 is the same brand exactly as their site uses it, for marketing and campaigns. T5 is the app after dark. T4 is the one honest reason to leave green: if they want to read as a mainstream regulated fintech first and a halal app second, blue and teal does that better than anything else here. T3 I would save for a premium tier or the Shariah board's trust pages. On type, Geist is a neutral geometric grotesque that sits naturally beside the Outfit and Sora on their site and replaces the system UI font this concept started with.</span></p>
+      <div class="pl-reco-picks">
+        <span class="pl-pick"><i style="background:linear-gradient(90deg,#0F5248 50%,#F4EFE4 50%)"></i>Product screens <b>T2</b></span>
+        <span class="pl-pick"><i style="background:linear-gradient(90deg,#0F5248 50%,#C3F53C 50%)"></i>Campaigns <b>T1</b></span>
+        <span class="pl-pick"><i style="background:linear-gradient(90deg,#0B1512 50%,#0E6B5A 50%)"></i>Dark mode <b>T5</b></span>
+        <span class="pl-pick"><i style="background:linear-gradient(90deg,#0D47A1 50%,#00BFA5 50%)"></i>Mainstream trust <b>T4</b></span>
+        <span class="pl-pick"><i style="background:linear-gradient(90deg,#0B4E3F 50%,#D8B45A 50%)"></i>Premium tier <b>T3</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. FIVE DIRECTIONS ===================== -->
+  <section class="pl-sec" id="five" aria-labelledby="h-five">
+    <h2 id="h-five">3 &middot; Five palettes for Tabadulat, on the same screen</h2>
+    <p>Same layout, type (Geist), motion and copy in all five; only the palette block changes. Each one is live below and linked to its own Expo Snack build, so you can judge the buttons on a phone.</p>
+
+    <div class="pl-grid5">
+      <article class="pl-card" aria-labelledby="p-t1">
+        <p class="pl-tag">T1 &middot; chosen &middot; now the default</p>
+        <h3 id="p-t1">Pine &amp; Lime</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0F5248"></i>#0F5248 Pine</li>
+          <li><i style="background:#C3F53C"></i>#C3F53C Lime</li>
+          <li><i style="background:#F8FCF8"></i>#F8FCF8 Ground</li>
+        </ul>
+        <p class="pl-note"><b>What it says:</b> the live Tabadulat, unchanged. Fresh mint-white ground, pine card, lime deposit button, dot and kicker. <b>Best for:</b> staying unmistakably on-brand. <b>Watch:</b> lime text fails contrast on white, so tags and fees use #17685A, and the second step bar uses pine.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=t1" title="First deposit preview, T1 Pine and Lime" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn" href="https://snack.expo.dev/UJT6TNaB4IP46fibrNGIP" target="_blank" rel="noopener">Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/tabadulat-5.png" target="_blank" rel="noopener">Compare all five</a>
+        </div>
+      </article>
+
+      <article class="pl-card is-pick" aria-labelledby="p-t2">
+        <p class="pl-tag">T2 &middot; my pick for the app</p>
+        <h3 id="p-t2">Pine, Lime &amp; Paper</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0F5248"></i>#0F5248 Pine</li>
+          <li><i style="background:#C3F53C"></i>#C3F53C Lime</li>
+          <li><i style="background:#F4EFE4"></i>#F4EFE4 Paper</li>
+          <li><i style="background:#D7B24A"></i>#D7B24A Gold</li>
+        </ul>
+        <p class="pl-note"><b>What it says:</b> their brand, warmed up and slowed down. Paper ground, ink chip, pine card, lime for the one action, a gold dot for the landing moment. <b>Best for:</b> money screens like this one and the onboarding in the brief. <b>Watch:</b> the paper ground is not on their site today, so it is the proposal to make with the new identity.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=t2" title="First deposit preview, T2 Pine, Lime and Paper" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn is-solid" href="https://snack.expo.dev/k70_p3Rk2V7UAYAOHr_Ga" target="_blank" rel="noopener">Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/tabadulat-5.png" target="_blank" rel="noopener">Compare all five</a>
+        </div>
+      </article>
+
+      <article class="pl-card" aria-labelledby="p-t3">
+        <p class="pl-tag">T3 &middot; heritage premium</p>
+        <h3 id="p-t3">Emerald &amp; Gold</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0B4E3F"></i>#0B4E3F Emerald</li>
+          <li><i style="background:#D8B45A"></i>#D8B45A Gold</li>
+          <li><i style="background:#F7F2E7"></i>#F7F2E7 Ivory</li>
+        </ul>
+        <p class="pl-note"><b>What it says:</b> wealth, heritage, the private-bank reading of Islamic finance. Emerald card, muted gold action and dot, ivory ground. <b>Best for:</b> a premium tier, the Shariah board and trust pages, long-term investing. <b>Watch:</b> closest to the category cliché and it gives up the lime energy that makes them look new.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=t3" title="First deposit preview, T3 Emerald and Gold" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn" href="https://snack.expo.dev/C7T0JLEswkERQFFgKiRdQ" target="_blank" rel="noopener">Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/tabadulat-5.png" target="_blank" rel="noopener">Compare all five</a>
+        </div>
+      </article>
+
+      <article class="pl-card" aria-labelledby="p-t4">
+        <p class="pl-tag">T4 &middot; your screenshot palette</p>
+        <h3 id="p-t4">ADGM Blue &amp; Teal</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0D47A1"></i>#0D47A1 Blue</li>
+          <li><i style="background:#00BFA5"></i>#00BFA5 Teal</li>
+          <li><i style="background:#FFD700"></i>#FFD700 Yellow</li>
+        </ul>
+        <p class="pl-note"><b>What it says:</b> regulated trust. Cool ground, blue card, yellow for money, teal for status. <b>Best for:</b> reading as a mainstream ADGM fintech first and a faith-led app second. It stands apart from every green halal app. <b>Watch:</b> it gives up their green equity and looks like most good fintechs; on a site with lime pills it would clash unless the whole identity moved.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=t4" title="First deposit preview, T4 ADGM Blue and Teal" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn" href="https://snack.expo.dev/6drueSf5HoH-C7BovwglF" target="_blank" rel="noopener">Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/tabadulat-5.png" target="_blank" rel="noopener">Compare all five</a>
+        </div>
+      </article>
+
+      <article class="pl-card" aria-labelledby="p-t5">
+        <p class="pl-tag">T5 &middot; the brand after dark</p>
+        <h3 id="p-t5">Midnight Mint</h3>
+        <ul class="pl-swatches">
+          <li><i style="background:#0B1512"></i>#0B1512 Night</li>
+          <li><i style="background:#0E6B5A"></i>#0E6B5A Emerald</li>
+          <li><i style="background:#C3F53C"></i>#C3F53C Lime</li>
+        </ul>
+        <p class="pl-note"><b>What it says:</b> dark mode in their own colours. Near-black green ground, emerald card, lime action, dot, step 2 and kicker, lime selected chip with dark text. <b>Best for:</b> a premium night view, portfolio screens, early adopters. <b>Watch:</b> dark UI multiplies the contrast and token work across every screen and state, and needs its own light counterpart.</p>
+        <div class="pl-phone"><iframe src="phone.html?palette=t5" title="First deposit preview, T5 Midnight Mint" loading="lazy"></iframe></div>
+        <div class="pl-actions">
+          <a class="pl-btn" href="https://snack.expo.dev/CQCZHW2smZW7M4b3Cwbsx" target="_blank" rel="noopener">Expo Snack &rarr;</a>
+          <a class="pl-btn" href="palettes/tabadulat-5.png" target="_blank" rel="noopener">Compare all five</a>
+        </div>
+      </article>
+    </div>
+
+    <figure class="pl-figure">
+      <a href="palettes/tabadulat-5.png" target="_blank" rel="noopener"><img src="palettes/tabadulat-5.png" width="1580" height="1424" alt="Five Tabadulat palette directions side by side on the First deposit screen, step 1 and landed: Pine and Lime, Pine Lime and Paper, Emerald and Gold, ADGM Blue and Teal, Midnight Mint." loading="lazy"></a>
+      <figcaption>T1 &middot; T2 &middot; T3 &middot; T4 &middot; T5 &mdash; step 1 and the landed state</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== 4. TABLE ===================== -->
+  <section class="pl-sec" id="table" aria-labelledby="h-table">
+    <h2 id="h-table">4 &middot; The five at a glance</h2>
+    <div class="pl-table-wrap">
+      <table class="pl-table">
+        <thead>
+          <tr><th scope="col">Direction</th><th scope="col">Anchor</th><th scope="col">Action and dot</th><th scope="col">Ground</th><th scope="col">Reads as</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>T1 Pine &amp; Lime</td><td>#0F5248 pine</td><td>#C3F53C lime button and dot</td><td>#F8FCF8 fresh off-white</td><td>Their live brand, consistent and optimistic</td></tr>
+          <tr><td>T2 Pine, Lime &amp; Paper</td><td>#0F5248 pine</td><td>#C3F53C lime button; #D7B24A gold dot</td><td>#F4EFE4 warm paper</td><td>Brand plus private-bank calm; my pick for money screens</td></tr>
+          <tr><td>T3 Emerald &amp; Gold</td><td>#0B4E3F emerald</td><td>#D8B45A gold button and #E2C26B dot</td><td>#F7F2E7 ivory</td><td>Heritage, premium, long-term wealth</td></tr>
+          <tr><td>T4 ADGM Blue &amp; Teal</td><td>#0D47A1 blue</td><td>#FFD700 yellow button and dot</td><td>#F1F5FB cool off-white</td><td>Mainstream regulated fintech; the screenshot palette</td></tr>
+          <tr><td>T5 Midnight Mint</td><td>#0E6B5A emerald card on #0B1512 night</td><td>#C3F53C lime button and dot</td><td>#0B1512 night</td><td>Premium dark mode in their brand</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pl-refs" style="margin-top:26px">
+      <b>Full-size images</b>
+      <span><a href="palettes/blue-options.png" target="_blank" rel="noopener">blue-options.png</a></span>
+      <span><a href="palettes/tabadulat-5.png" target="_blank" rel="noopener">tabadulat-5.png</a></span>
+      <span><a href="palettes/type-geist-before-after.png" target="_blank" rel="noopener">type-geist-before-after.png</a></span>
+      <span><a href="palettes/compare-all.png" target="_blank" rel="noopener">compare-all.png (first round: A, B, QARIB)</a></span>
+      <span><a href="index.html">First deposit case page &rarr;</a></span>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>

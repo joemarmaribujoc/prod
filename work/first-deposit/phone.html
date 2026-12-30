@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4EFE4">
+<title>First deposit - interactive preview</title>
+<style>
+  /* Geist (Vercel, SIL OFL 1.1), self-hosted variable font, latin and latin-ext subsets. Same family as the React Native build. */
+  @font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-latin-ext-var.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-latin-var.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* Default palette (chosen 30 Dec 2026): T1 Pine & Lime, built from Tabadulat's live brand.
+     Pine #0F5248, lime #C3F53C, fresh off-white #F8FCF8, mid-green text-safe accents. Other palettes load with ?palette=. */
+  :root {
+    --paper: #F8FCF8;
+    --card: #FFFFFF;
+    --ink: #12332A;
+    --body: #3B5049;
+    --stone: #6C7F77;
+    --line: #D8E5DC;
+    --primary: #0F5248;
+    --primary-down: #0B3F37;
+    --on-primary: #FFFFFF;
+    --second: #C3F53C;
+    --second-text: #17685A;
+    --second-bar: #0F5248;
+    --accent: #C3F53C;
+    --accent-down: #B2E62F;
+    --on-accent: #10231E;
+    --dot: #C3F53C;
+    --kicker: #C3F53C;
+    --track-bg: rgba(255,255,255,.2);
+    --track-label: rgba(255,255,255,.72);
+    --card-text: rgba(255,255,255,.92);
+    --chip-on: #0F5248;
+    --chip-on-text: #FFFFFF;
+    --chip-pressed: #EAF3EC;
+    --rule-soft: #E6EFE8;
+    --stack: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* QARIB original: the concept's first palette, paper #F4EFE4, market green, tangerine, clay. ?palette=q */
+  html[data-palette="q"] {
+    --paper: #F4EFE4; --card: #FBF8F1; --ink: #14150F; --body: #4A4A42; --stone: #8C877A; --line: #E2DAC9;
+    --primary: #1E5B3F; --primary-down: #174A33; --on-primary: #F4EFE4;
+    --second: #1E5B3F; --second-text: #1E5B3F; --second-bar: #1E5B3F;
+    --accent: #FF6A1A; --accent-down: #F25E12; --on-accent: #14150F;
+    --dot: #C9A227; --kicker: rgba(244,239,228,.72);
+    --track-bg: rgba(244,239,228,.22); --track-label: rgba(244,239,228,.65); --card-text: rgba(244,239,228,.9);
+    --chip-on: #14150F; --chip-on-text: #F4EFE4; --chip-pressed: #EFE8DA; --rule-soft: #EFE8DA;
+  }
+  /* Palette A: primary #0D47A1, secondary #00BFA5, accent #FFD700. */
+  html[data-palette="a"] {
+    --paper: #F1F5FB;
+    --card: #FFFFFF;
+    --ink: #0B1B36;
+    --body: #3B4A61;
+    --stone: #64748B;
+    --line: #D6E0EE;
+    --primary: #0D47A1;
+    --primary-down: #093A86;
+    --on-primary: #FFFFFF;
+    --second: #00BFA5;
+    --second-text: #00796B;
+    --second-bar: #00BFA5;
+    --accent: #FFD700;
+    --accent-down: #E6C200;
+    --on-accent: #0B1B36;
+    --dot: #FFD700;
+    --kicker: #9CEBE0;
+    --track-bg: rgba(255,255,255,.24);
+    --track-label: rgba(255,255,255,.76);
+    --card-text: rgba(255,255,255,.92);
+    --chip-on: #0D47A1;
+    --chip-on-text: #FFFFFF;
+    --chip-pressed: #E3EBF7;
+    --rule-soft: #E6EDF7;
+  }
+  /* Palette B: primary #1A237E, secondary #00C853. No third colour: the secondary is also the accent and the dot. */
+  html[data-palette="b"] {
+    --paper: #F1F2FA;
+    --card: #FFFFFF;
+    --ink: #11143A;
+    --body: #3C4060;
+    --stone: #666B8A;
+    --line: #D8DAEA;
+    --primary: #1A237E;
+    --primary-down: #12195F;
+    --on-primary: #FFFFFF;
+    --second: #00C853;
+    --second-text: #0A7F3B;
+    --second-bar: #00C853;
+    --accent: #00C853;
+    --accent-down: #00B24A;
+    --on-accent: #06142B;
+    --dot: #00C853;
+    --kicker: #8CF0B0;
+    --track-bg: rgba(255,255,255,.24);
+    --track-label: rgba(255,255,255,.76);
+    --card-text: rgba(255,255,255,.92);
+    --chip-on: #1A237E;
+    --chip-on-text: #FFFFFF;
+    --chip-pressed: #E5E7F5;
+    --rule-soft: #E7E9F5;
+  }
+  /* Blue, warm ground: the QARIB feel in the screenshot colours. Paper, ink chip, blue card, teal status, yellow action and dot. */
+  html[data-palette="w"] {
+    --paper: #F4EFE4; --card: #FBF8F1; --ink: #0E1B33; --body: #414C5E; --stone: #857F74; --line: #E2DAC9;
+    --primary: #0D47A1; --primary-down: #093A86; --on-primary: #F7F3EA;
+    --second: #00BFA5; --second-text: #00796B; --second-bar: #00796B;
+    --accent: #FFD700; --accent-down: #E6C200; --on-accent: #0E1B33;
+    --dot: #FFD700; --kicker: #8FE7DB;
+    --track-bg: rgba(255,255,255,.22); --track-label: rgba(247,243,234,.68); --card-text: rgba(247,243,234,.92);
+    --chip-on: #0E1B33; --chip-on-text: #F4EFE4; --chip-pressed: #EEE6D8; --rule-soft: #ECE3D4;
+  }
+  /* Blue, calm: B's feel in blue and teal. Cool clean ground, blue card, teal action and dot. No yellow. */
+  html[data-palette="c"] {
+    --paper: #F0F6FA; --card: #FFFFFF; --ink: #0B1B36; --body: #3A4A62; --stone: #64748B; --line: #D5E1EC;
+    --primary: #0D47A1; --primary-down: #093A86; --on-primary: #FFFFFF;
+    --second: #00BFA5; --second-text: #00796B; --second-bar: #009E89;
+    --accent: #00BFA5; --accent-down: #00A892; --on-accent: #04231F;
+    --dot: #00BFA5; --kicker: #9CEBE0;
+    --track-bg: rgba(255,255,255,.24); --track-label: rgba(255,255,255,.76); --card-text: rgba(255,255,255,.92);
+    --chip-on: #0D47A1; --chip-on-text: #FFFFFF; --chip-pressed: #E3EDF5; --rule-soft: #E6EEF5;
+  }
+  /* T1 Pine & Lime: Tabadulat live brand. Pine #0F5248, lime #C3F53C, fresh off-white #F8FCF8. */
+  html[data-palette="t1"] {
+    --paper: #F8FCF8; --card: #FFFFFF; --ink: #12332A; --body: #3B5049; --stone: #6C7F77; --line: #D8E5DC;
+    --primary: #0F5248; --primary-down: #0B3F37; --on-primary: #FFFFFF;
+    --second: #C3F53C; --second-text: #17685A; --second-bar: #0F5248;
+    --accent: #C3F53C; --accent-down: #B2E62F; --on-accent: #10231E;
+    --dot: #C3F53C; --kicker: #C3F53C;
+    --track-bg: rgba(255,255,255,.2); --track-label: rgba(255,255,255,.72); --card-text: rgba(255,255,255,.92);
+    --chip-on: #0F5248; --chip-on-text: #FFFFFF; --chip-pressed: #EAF3EC; --rule-soft: #E6EFE8;
+  }
+  /* T2 Pine, Lime & Paper: the brand warmed up. Pine, lime, paper #F4EFE4, ink chip, gold dot. */
+  html[data-palette="t2"] {
+    --paper: #F4EFE4; --card: #FCFAF5; --ink: #14231F; --body: #3F4B44; --stone: #857F72; --line: #E3DBCB;
+    --primary: #0F5248; --primary-down: #0B3F37; --on-primary: #FBF7EC;
+    --second: #C3F53C; --second-text: #17685A; --second-bar: #0F5248;
+    --accent: #C3F53C; --accent-down: #B2E62F; --on-accent: #10231E;
+    --dot: #D7B24A; --kicker: #C9F56A;
+    --track-bg: rgba(255,255,255,.2); --track-label: rgba(251,247,236,.68); --card-text: rgba(251,247,236,.9);
+    --chip-on: #14231F; --chip-on-text: #F4EFE4; --chip-pressed: #ECE4D5; --rule-soft: #E9E1D2;
+  }
+  /* T3 Emerald & Gold: heritage premium. Emerald #0B4E3F, muted gold #D8B45A, ivory #F7F2E7. */
+  html[data-palette="t3"] {
+    --paper: #F7F2E7; --card: #FFFDF8; --ink: #13221C; --body: #3F4A42; --stone: #857D6C; --line: #E6DCC8;
+    --primary: #0B4E3F; --primary-down: #083D32; --on-primary: #FBF7EC;
+    --second: #D8B45A; --second-text: #8A6A1F; --second-bar: #B08A2E;
+    --accent: #D8B45A; --accent-down: #C49F45; --on-accent: #1E1A0E;
+    --dot: #E2C26B; --kicker: #E7CC86;
+    --track-bg: rgba(255,255,255,.2); --track-label: rgba(251,247,236,.68); --card-text: rgba(251,247,236,.9);
+    --chip-on: #0B4E3F; --chip-on-text: #FBF7EC; --chip-pressed: #EFE7D5; --rule-soft: #ECE4D2;
+  }
+  /* T4 ADGM Blue & Teal is the same as palette "a" above (#0D47A1, #00BFA5, #FFD700). */
+  /* T5 Midnight Mint: dark surface, emerald card #0E6B5A, lime #C3F53C action and dot. */
+  html[data-palette="t5"] {
+    --paper: #0B1512; --card: #12211D; --ink: #EEF5F0; --body: #B4C4BD; --stone: #83968F; --line: #22362F;
+    --primary: #0E6B5A; --primary-down: #0B5748; --on-primary: #F4F8F4;
+    --second: #C3F53C; --second-text: #C3F53C; --second-bar: #C3F53C;
+    --accent: #C3F53C; --accent-down: #B2E62F; --on-accent: #0B1512;
+    --dot: #C3F53C; --kicker: #C3F53C;
+    --track-bg: rgba(255,255,255,.16); --track-label: rgba(255,255,255,.62); --card-text: rgba(244,248,244,.9);
+    --chip-on: #C3F53C; --chip-on-text: #0B1512; --chip-pressed: #1A2E28; --rule-soft: #1D302A;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body {
+    font-family: var(--stack);
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color .25s ease;
+  }
+  button { font: inherit; color: inherit; }
+  .screen {
+    max-width: 390px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 26px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    transition: background-color .25s ease;
+  }
+  .toprow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+    color: var(--stone);
+  }
+  .steps { display: flex; gap: 6px; margin: 10px 0 26px; }
+  .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--line); transition: background-color .3s ease; }
+  .bar.on { background: var(--primary); }
+  .bar.second { background: var(--second-bar); }
+
+  .view { flex: 1; display: flex; flex-direction: column; }
+  .view[hidden] { display: none; }
+
+  .title {
+    margin: 0;
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--ink);
+    max-width: 300px;
+  }
+  .lead { margin: 10px 0 0; font-size: 15px; line-height: 22px; max-width: 320px; color: var(--body); }
+
+  .card {
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 20px;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+  .label { margin: 0; font-size: 10.5px; letter-spacing: 1.3px; font-weight: 700; color: var(--stone); }
+  .amount {
+    margin: 6px 0 0;
+    font-size: 48px;
+    line-height: 54px;
+    font-weight: 800;
+    letter-spacing: -1.6px;
+    color: var(--ink);
+  }
+  .chips { display: flex; gap: 8px; margin-top: 18px; }
+  .chip {
+    flex: 1;
+    height: 46px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover { background: var(--chip-pressed); }
+  .chip[aria-pressed="true"] { background: var(--chip-on); border-color: var(--chip-on); color: var(--chip-on-text); }
+  .chip[aria-pressed="true"]:hover { background: var(--chip-on); }
+  .chip:focus-visible, .cta:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .divider { height: 1px; background: var(--line); margin: 20px 0 14px; border: 0; }
+  .source { display: flex; justify-content: space-between; align-items: center; }
+  .source-value { margin: 3px 0 0; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .tag { font-size: 10.5px; letter-spacing: 1.1px; font-weight: 700; color: var(--second-text); }
+
+  .cta {
+    margin-top: 18px;
+    height: 58px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 16.5px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .cta:hover { background: var(--accent-down); }
+  .cta.primary { background: var(--primary); color: var(--on-primary); }
+  .cta.primary:hover { background: var(--primary-down); }
+  .fine { margin: 14px 0 0; font-size: 11.5px; line-height: 16px; color: var(--stone); text-align: center; }
+
+  .success-card { margin-top: 2px; background: var(--primary); border-radius: 26px; padding: 22px; transition: background-color .25s ease; }
+  .kicker { margin: 0; font-size: 10.5px; letter-spacing: 1.3px; font-weight: 700; color: var(--kicker); }
+  .amount.paper { color: var(--on-primary); }
+  .success-title { margin: 2px 0 0; font-size: 19px; font-weight: 700; color: var(--on-primary); }
+  .track {
+    position: relative;
+    margin-top: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--track-bg);
+  }
+  .fill { position: absolute; left: 0; top: 0; height: 4px; width: 0; border-radius: 2px; background: var(--dot); }
+  .dot {
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background: var(--dot);
+    transform: translateX(0);
+    will-change: transform;
+  }
+  .track-labels { margin-top: 12px; display: flex; justify-content: space-between; }
+  .track-labels span { font-size: 10.5px; letter-spacing: 1.1px; font-weight: 700; color: var(--track-label); }
+  .success-body { margin: 16px 0 0; font-size: 14.5px; line-height: 21px; color: var(--card-text); }
+
+  .receipt { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 6px 18px; transition: background-color .25s ease, border-color .25s ease; }
+  .receipt .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 13.5px;
+  }
+  .receipt .row:last-child { border-bottom: 0; }
+  .receipt .row span { color: var(--stone); }
+  .receipt .row b { font-weight: 600; color: var(--ink); }
+  .receipt .row b.pos { font-weight: 700; color: var(--second-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .chip, .cta, .screen, .card, .success-card, .receipt, body { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="screen" id="screen" data-phase="amount">
+  <div class="toprow"><span>FIRST DEPOSIT</span><span id="step-label">STEP 1 OF 2</span></div>
+  <div class="steps" aria-hidden="true"><i class="bar on"></i><i class="bar" id="bar2"></i></div>
+
+  <section class="view" id="view-amount" aria-label="Choose a deposit amount">
+    <h1 class="title">Add money to start investing</h1>
+    <p class="lead">Pick an amount. It lands in a segregated account that pays and takes no interest.</p>
+
+    <div class="card">
+      <p class="label">DEPOSIT AMOUNT (AED)</p>
+      <p class="amount" id="amount">AED 500</p>
+      <div class="chips" role="group" aria-label="Deposit amount">
+        <button type="button" class="chip" data-amount="100" aria-pressed="false" aria-label="AED 100">100</button>
+        <button type="button" class="chip" data-amount="500" aria-pressed="true" aria-label="AED 500">500</button>
+        <button type="button" class="chip" data-amount="1000" aria-pressed="false" aria-label="AED 1,000">1,000</button>
+        <button type="button" class="chip" data-amount="2500" aria-pressed="false" aria-label="AED 2,500">2,500</button>
+      </div>
+      <hr class="divider">
+      <div class="source">
+        <div>
+          <p class="label">FROM</p>
+          <p class="source-value">UAE bank account &bull;&bull;4821</p>
+        </div>
+        <span class="tag">INSTANT</span>
+      </div>
+    </div>
+
+    <button type="button" class="cta" id="deposit" aria-label="Deposit AED 500">Deposit <span id="cta-amount">AED 500</span></button>
+    <p class="fine">Concept demo. No real money moves. Haptics fire on a real device.</p>
+  </section>
+
+  <section class="view" id="view-success" aria-label="Deposit status" hidden>
+    <div class="success-card">
+      <p class="kicker" id="kicker">SENDING</p>
+      <p class="amount paper" id="amount-paper">AED 500</p>
+      <p class="success-title" id="success-title">On its way</p>
+      <div class="track" id="track" aria-hidden="true"><i class="fill" id="fill"></i><i class="dot" id="dot"></i></div>
+      <div class="track-labels" aria-hidden="true"><span>SENDING</span><span>IN YOUR ACCOUNT</span></div>
+      <p class="success-body" id="success-body" aria-live="polite">Waiting for the dot to land.</p>
+    </div>
+
+    <div class="receipt">
+      <div class="row"><span>Amount</span><b id="r-amount">AED 500</b></div>
+      <div class="row"><span>From</span><b>UAE bank account &bull;&bull;4821</b></div>
+      <div class="row"><span>Fee</span><b class="pos">AED 0</b></div>
+    </div>
+
+    <button type="button" class="cta primary" id="reset" aria-label="Make another deposit" hidden>Make another deposit</button>
+    <p class="fine" id="success-fine">One move. No bounce.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var MOVE_MS = 1100;
+  var DOT = 16;
+  var AMOUNTS = [100, 500, 1000, 2500];
+
+  var params = new URLSearchParams(window.location.search);
+  var palette = params.get("palette");
+  if (["q", "a", "b", "w", "c", "t1", "t2", "t3", "t5"].indexOf(palette) >= 0) {
+    document.documentElement.setAttribute("data-palette", palette);
+  } else if (palette === "t4") {
+    document.documentElement.setAttribute("data-palette", "a");
+  }
+
+  var el = {
+    screen: document.getElementById("screen"),
+    stepLabel: document.getElementById("step-label"),
+    bar2: document.getElementById("bar2"),
+    viewAmount: document.getElementById("view-amount"),
+    viewSuccess: document.getElementById("view-success"),
+    amount: document.getElementById("amount"),
+    ctaAmount: document.getElementById("cta-amount"),
+    deposit: document.getElementById("deposit"),
+    chips: Array.prototype.slice.call(document.querySelectorAll(".chip")),
+    kicker: document.getElementById("kicker"),
+    amountPaper: document.getElementById("amount-paper"),
+    successTitle: document.getElementById("success-title"),
+    track: document.getElementById("track"),
+    fill: document.getElementById("fill"),
+    dot: document.getElementById("dot"),
+    successBody: document.getElementById("success-body"),
+    rAmount: document.getElementById("r-amount"),
+    reset: document.getElementById("reset"),
+    successFine: document.getElementById("success-fine")
+  };
+
+  var state = { amount: 500, phase: "amount", raf: 0 };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function money(value) {
+    return "AED " + value.toLocaleString("en-US");
+  }
+
+  function buzz(kind) {
+    if (!navigator.vibrate) return;
+    try {
+      if (kind === "press") navigator.vibrate(8);
+      else navigator.vibrate([12, 40, 24]);
+    } catch (error) { /* no-op */ }
+  }
+
+  function paintAmount() {
+    var label = money(state.amount);
+    el.amount.textContent = label;
+    el.ctaAmount.textContent = label;
+    el.amountPaper.textContent = label;
+    el.rAmount.textContent = label;
+    el.deposit.setAttribute("aria-label", "Deposit " + label);
+    el.chips.forEach(function (chip) {
+      var selected = Number(chip.getAttribute("data-amount")) === state.amount;
+      chip.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+  }
+
+  function setProgress(t) {
+    var width = el.track.clientWidth;
+    el.dot.style.transform = "translateX(" + (Math.max(0, width - DOT) * t) + "px)";
+    el.fill.style.width = (width * t) + "px";
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function land() {
+    state.phase = "done";
+    el.screen.setAttribute("data-phase", "done");
+    el.kicker.textContent = "DEPOSITED";
+    el.successTitle.textContent = "Ready to invest";
+    el.successBody.textContent = "Your first deposit is in. Next, choose what it works for.";
+    el.stepLabel.textContent = "STEP 2 OF 2";
+    el.bar2.classList.add("second");
+    el.reset.hidden = false;
+    el.successFine.hidden = true;
+    setProgress(1);
+    buzz("land");
+  }
+
+  function deposit() {
+    if (state.phase !== "amount") return;
+    state.phase = "sending";
+    buzz("press");
+    el.screen.setAttribute("data-phase", "sending");
+    el.viewAmount.hidden = true;
+    el.viewSuccess.hidden = false;
+    el.kicker.textContent = "SENDING";
+    el.successTitle.textContent = "On its way";
+    el.successBody.textContent = "Waiting for the dot to land.";
+    el.stepLabel.textContent = "STEP 1 OF 2";
+    el.bar2.classList.remove("second");
+    el.reset.hidden = true;
+    el.successFine.hidden = false;
+    setProgress(0);
+
+    if (reduceMotion) { land(); return; }
+
+    var start = null;
+    cancelAnimationFrame(state.raf);
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / MOVE_MS);
+      setProgress(easeOutCubic(t));
+      if (t < 1) {
+        state.raf = requestAnimationFrame(step);
+      } else {
+        land();
+      }
+    }
+    state.raf = requestAnimationFrame(step);
+  }
+
+  function reset() {
+    cancelAnimationFrame(state.raf);
+    state.phase = "amount";
+    state.amount = 500;
+    el.screen.setAttribute("data-phase", "amount");
+    el.viewSuccess.hidden = true;
+    el.viewAmount.hidden = false;
+    el.stepLabel.textContent = "STEP 1 OF 2";
+    el.bar2.classList.remove("second");
+    el.kicker.textContent = "SENDING";
+    el.successTitle.textContent = "On its way";
+    el.successBody.textContent = "Waiting for the dot to land.";
+    el.reset.hidden = true;
+    el.successFine.hidden = false;
+    paintAmount();
+    setProgress(0);
+  }
+
+  el.chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      if (state.phase !== "amount") return;
+      state.amount = Number(chip.getAttribute("data-amount"));
+      paintAmount();
+    });
+  });
+  el.deposit.addEventListener("click", deposit);
+  el.reset.addEventListener("click", reset);
+  window.addEventListener("resize", function () { if (state.phase !== "sending") setProgress(state.phase === "done" ? 1 : 0); });
+
+  paintAmount();
+
+  /* Screenshot and review helpers: ?state=done shows the landed state, ?state=sending&t=0.55 freezes mid-move. */
+  if (params.get("state") === "sending") {
+    state.amount = Number(params.get("amount")) || 500;
+    paintAmount();
+    el.viewAmount.hidden = true;
+    el.viewSuccess.hidden = false;
+    state.phase = "sending";
+    requestAnimationFrame(function () { setProgress(Math.min(1, Math.max(0, Number(params.get("t")) || 0.55))); });
+  } else if (params.get("state") === "done") {
+    state.amount = Number(params.get("amount")) || 500;
+    paintAmount();
+    el.viewAmount.hidden = true;
+    el.viewSuccess.hidden = false;
+    state.phase = "sending";
+    requestAnimationFrame(function () { land(); });
+  } else if (params.get("amount") && AMOUNTS.indexOf(Number(params.get("amount"))) >= 0) {
+    state.amount = Number(params.get("amount"));
+    paintAmount();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d0d">
+<title>First deposit — React Native and haptics concept — Joemar Maribujoc</title>
+<meta name="description" content="Self-initiated React Native concept (2026): a first-deposit moment for a halal investing app. One dot travels, lands and stays, with a light haptic on press and a success haptic when the deposit lands. Built in Expo with an AI assistant; the review notes say what changed.">
+<meta name="author" content="Joemar Maribujoc, Senior Product Designer, UX &amp; UI">
+<meta property="og:title" content="First deposit — a React Native first-deposit concept">
+<meta property="og:description" content="One dot travels, lands and stays. A first-deposit screen for a halal investing app, built in Expo with an AI assistant, with the review notes in the open.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  /* First deposit page. Scoped under .fd so the /prod base styles stay untouched. */
+  .fd-crumb { padding-top: 26px; }
+  .fd-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: 48px;
+    align-items: start;
+    padding-top: 26px;
+    padding-bottom: 64px;
+  }
+  .fd-kicker {
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .fd-hero h1 {
+    margin: 0 0 22px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(56px, 8.6vw, 122px);
+    line-height: .86;
+    letter-spacing: -.005em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .fd-deck {
+    margin: 0 0 18px;
+    max-width: 31ch;
+    font-size: clamp(19px, 1.7vw, 23px);
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .fd-sub {
+    margin: 0 0 26px;
+    max-width: 46ch;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .fd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; }
+  .fd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 13px 20px;
+    background: var(--accent);
+    color: #0B0B0C;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .fd-btn:hover, .fd-btn:focus-visible { background: #E4FF7A; color: #0B0B0C; }
+  .fd-btn.fd-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .fd-btn.fd-ghost:hover, .fd-btn.fd-ghost:focus-visible { border-color: var(--accent); color: var(--accent); background: transparent; }
+  .fd-facts { margin: 0; border-top: 1px solid var(--line); max-width: 58ch; }
+  .fd-facts div {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fd-facts dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fd-facts dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
+
+  .fd-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; position: sticky; top: 86px; }
+  .fd-phone {
+    width: 412px;
+    max-width: 100%;
+    padding: 10px;
+    border-radius: 46px;
+    background: #17181A;
+    border: 1px solid #2C2D31;
+    box-shadow: 0 34px 90px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.05) inset;
+  }
+  .fd-phone iframe {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: 0;
+    border-radius: 36px;
+    background: #F4EFE4;
+  }
+  .fd-cap {
+    margin: 0;
+    max-width: 44ch;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.65;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fd-cap b { color: var(--ink); font-weight: 500; }
+
+  .fd-two { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 44px; align-items: start; }
+  .fd-prose p { margin: 0 0 14px; font-size: 16px; line-height: 1.62; color: var(--ink); max-width: 46ch; }
+  .fd-prose p.dim { color: var(--muted); font-size: 15px; }
+  .fd-prose strong { font-weight: 600; }
+
+  .fd-table { width: 100%; border-collapse: collapse; }
+  .fd-table th {
+    text-align: left;
+    padding: 0 16px 10px 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  .fd-table td {
+    padding: 13px 16px 13px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .fd-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .fd-table td:nth-child(2) { color: var(--ink); }
+  .fd-table tr:last-child td { border-bottom: 0; }
+
+  .fd-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .fd-shot { margin: 0; background: #111214; border: 1px solid var(--line); }
+  .fd-shot img { display: block; width: 100%; max-width: 390px; height: auto; aspect-ratio: 390 / 660; object-fit: cover; object-position: top; margin: 0 auto; }
+  .fd-shot figcaption { padding: 13px 16px 15px; font-size: 13px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--line); }
+  .fd-shot figcaption b {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .fd-figure-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; max-width: 78ch; }
+
+  .fd-note {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 44px;
+    align-items: start;
+  }
+  .fd-note-copy p { margin: 0 0 14px; font-size: 16.5px; line-height: 1.62; color: var(--ink); }
+  .fd-note-copy p:last-child { margin-bottom: 0; }
+  .fd-note-copy .fd-words { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .fd-diff { background: #111214; border: 1px solid var(--line); padding: 4px 20px 8px; }
+  .fd-diff h3 {
+    margin: 16px 0 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .fd-diff dl { margin: 0; }
+  .fd-diff dt { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(139,139,144,.6); }
+  .fd-diff dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .fd-diff dd::before { content: "\2192  "; color: var(--accent); font-family: var(--mono); }
+
+  .fd-code {
+    margin: 0;
+    padding: 20px 22px;
+    background: #0E0F10;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #D7D5CE;
+    tab-size: 2;
+  }
+  .fd-code .c { color: #9FB08A; }
+  .fd-code .k { color: var(--accent); }
+  .fd-code .s { color: #E9C46A; }
+  .fd-code-wrap { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 44px; align-items: start; }
+  .fd-links { margin: 0; padding: 0; list-style: none; }
+  .fd-links li { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .fd-links li:first-child { border-top: 1px solid var(--line); }
+  .fd-links span { display: block; margin-bottom: 3px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .fd-links a { color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .fd-links a:hover, .fd-links a:focus-visible { color: var(--accent); border-color: var(--accent); }
+  .fd-links code { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+
+  .fd-limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .fd-limit { border-top: 2px solid var(--line); padding-top: 16px; }
+  .fd-limit h3 { margin: 0 0 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--accent); }
+  .fd-limit ul { margin: 0; padding: 0; list-style: none; }
+  .fd-limit li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .fd-limit li:last-child { border-bottom: 0; }
+  .fd-limit li b { color: var(--ink); font-weight: 600; }
+
+  .fd-next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  @media (max-width: 1080px) {
+    .fd-two, .fd-note, .fd-code-wrap { grid-template-columns: 1fr; gap: 28px; }
+    .fd-limits { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media (max-width: 980px) {
+    .fd-hero { grid-template-columns: 1fr; gap: 36px; padding-bottom: 44px; }
+    .fd-stage { position: static; }
+    .fd-phone { width: min(412px, 100%); }
+  }
+  @media (max-width: 820px) {
+    .fd-gallery { grid-template-columns: 1fr; max-width: 400px; }
+    .fd-facts div { grid-template-columns: 94px minmax(0, 1fr); gap: 12px; }
+    .fd-table th:nth-child(2), .fd-table td:nth-child(2) { display: none; }
+    .fd-phone iframe { height: 700px; }
+  }
+</style>
+</head>
+<body class="ux-page fd-page">
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="../../index.html#top" aria-label="Joemar Maribujoc, back to the portfolio home">JM</a>
+    <nav aria-label="Sections">
+      <a href="../../index.html#concepts" data-num="01">Product Concepts</a>
+      <a href="../../index.html#selected" data-num="02">Case Studies</a>
+      <a href="../../index.html#live" data-num="03">Growtopia UI</a>
+      <a href="../../index.html#casual" data-num="04">Atom Action</a>
+      <a href="../../index.html#licensed" data-num="05">Laserhawk</a>
+      <a href="../../index.html#creature" data-num="06">Clash of Beasts</a>
+    </nav>
+    <a class="cv" href="../../cv.pdf?v=2">CV (PDF)</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap ux-crumb fd-crumb">
+    <a href="../../index.html#concepts">&larr; All work</a>
+    <span>React Native build &middot; 2026 &middot; Self-initiated</span>
+  </div>
+
+  <!-- ============ Hero: copy + live phone ============ -->
+  <section class="wrap fd-hero" aria-labelledby="fd-title">
+    <div class="fd-copy">
+      <p class="fd-kicker">First deposit &middot; Expo + React Native &middot; AI-assisted build</p>
+      <h1 id="fd-title">First deposit</h1>
+      <p class="fd-deck">A first-deposit moment for a halal investing app. One dot travels, lands and stays.</p>
+      <p class="fd-sub">Two haptics, and no more: a light tap when Deposit is pressed, a success when the money lands. The screen runs in React Native and the code is a single Expo file. Tap it in the preview.</p>
+      <div class="fd-actions">
+        <a class="fd-btn" href="https://snack.expo.dev/280YjfoV9bxt0JVEb_ih4" target="_blank" rel="noopener">Open in Expo Snack &rarr;</a>
+        <a class="fd-btn fd-ghost" href="#note">What the AI did, what I changed &darr;</a>
+      </div>
+      <dl class="fd-facts">
+        <div><dt>Role</dt><dd>Product design, motion, front-end build (AI-assisted)</dd></div>
+        <div><dt>Stack</dt><dd>React Native, Expo SDK 56, Animated, expo-haptics, expo-font with Geist. One file</dd></div>
+        <div><dt>Palette</dt><dd>T1 Pine &amp; Lime, built from Tabadulat's live brand: pine #0F5248, lime #C3F53C, off-white #F8FCF8</dd></div>
+        <div><dt>Flow</dt><dd>Pick an amount, deposit, watch the dot land. Step 1 of 2 to step 2 of 2</dd></div>
+        <div><dt>Status</dt><dd>Self-initiated concept, not client work. Not tested with users yet</dd></div>
+      </dl>
+    </div>
+
+    <div class="fd-stage">
+      <div class="fd-phone">
+        <iframe src="phone.html" title="First deposit: interactive preview. Choose an amount and press Deposit." loading="eager"></iframe>
+      </div>
+      <p class="fd-cap"><b>Live preview.</b> Tap Deposit. Web preview of the React Native screen. Haptics fire on a phone, in Expo Go via the Snack link.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 The rule ============ -->
+  <section class="section wrap" id="rule" aria-labelledby="h-rule">
+    <div class="section-head">
+      <p class="num">01</p>
+      <div>
+        <h2 id="h-rule">The rule: one move, no bounce.</h2>
+        <p class="lede">The motion comes from QARIB. The dot is the progress. It starts when Deposit is pressed, crosses the track once and stops on &ldquo;In your account&rdquo;. The track fills behind it, so a slow network never looks frozen.</p>
+      </div>
+    </div>
+
+    <div class="fd-two">
+      <div class="fd-prose">
+        <p>This is the first screen of an investing app, so the brief was calm on purpose. No confetti, no count-up. One moving element, finished in about a second.</p>
+        <p><strong>Haptics sit on the two moments that carry meaning.</strong> The press gets a light impact. The landing gets a success notification, at the same moment the label changes to Deposited and the step indicator moves to 2 of 2.</p>
+        <p class="dim">A deposit is already a decision about real money. The screen should feel settled, not loud.</p>
+      </div>
+
+      <table class="fd-table">
+        <thead>
+          <tr><th scope="col">Moment</th><th scope="col">On screen</th><th scope="col">Motion</th><th scope="col">Haptic</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Press Deposit</td><td>Sending card, step 1 of 2, amount locked</td><td>Dot leaves the start of the track; fill follows</td><td>Light impact</td></tr>
+          <tr><td>Dot lands (1.1 s)</td><td>Deposited, Ready to invest, step 2 of 2, receipt and next action</td><td>Easing.out(cubic). Stops and stays. No overshoot</td><td>Success notification</td></tr>
+          <tr><td>Reduce Motion on</td><td>Landed state, immediately</td><td>No travel</td><td>Success only</td></tr>
+          <tr><td>Make another deposit</td><td>Back to step 1 with AED 500</td><td>Animation cancelled and reset</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 02 The screen ============ -->
+  <section class="section wrap" id="screen" aria-labelledby="h-screen">
+    <div class="section-head">
+      <p class="num">02</p>
+      <div>
+        <h2 id="h-screen">The screen, in three states.</h2>
+        <p class="lede">Amount, mid-move and landed, at 390 &times; 844. The palette is T1 Pine &amp; Lime, built from the live Tabadulat brand: pine #0F5248 for the account card and progress, lime #C3F53C for the Deposit button, the landing dot and the kicker, fresh off-white #F8FCF8 for the ground, with a mid green for small status text. The type is Geist. Other directions are on the <a href="palettes.html">palette lab</a>.</p>
+      </div>
+    </div>
+
+    <div class="fd-gallery">
+      <figure class="fd-shot">
+        <img src="shots/01-amount.png" width="780" height="1688" alt="First deposit screen: Add money to start investing, AED 500, amount chips 100, 500, 1,000 and 2,500, source UAE bank account, and a tangerine Deposit button." loading="lazy">
+        <figcaption><b>01 &middot; Choose an amount</b>Step 1 of 2. One card, four presets, the source and the button. Nothing else competes.</figcaption>
+      </figure>
+      <figure class="fd-shot">
+        <img src="shots/02-sending.png" width="780" height="1688" alt="Mid-move: the sending card with a clay dot partway along the track and the fill trailing behind it." loading="lazy">
+        <figcaption><b>02 &middot; Mid-move</b>The dot travels once, ease-out, 1.1 seconds. The track fills behind it. The amount can no longer change.</figcaption>
+      </figure>
+      <figure class="fd-shot">
+        <img src="shots/03-deposited.png" width="780" height="1688" alt="Landed: Deposited, AED 500, Ready to invest, the dot resting at the end of the track, a receipt with Amount, From and Fee, and a Make another deposit button." loading="lazy">
+        <figcaption><b>03 &middot; Landed</b>The dot stops and stays. Deposited, Ready to invest, step 2 of 2, the receipt, and one next action.</figcaption>
+      </figure>
+    </div>
+    <p class="fd-figure-note">Captured from the web preview above, which mirrors the React Native layout. The React Native build itself runs in <a href="https://snack.expo.dev/280YjfoV9bxt0JVEb_ih4" target="_blank" rel="noopener">Expo Snack</a>; it was run in the Snack web player on 30 December 2026 through amount, sending, deposited and reset with no runtime errors. Haptics are native only, so they were not exercised in the browser capture; the code guards them by platform and catches failures.</p>
+  </section>
+
+  <!-- ============ 03 What the AI did, what I changed ============ -->
+  <section class="section wrap" id="note" aria-labelledby="h-note">
+    <div class="section-head">
+      <p class="num">03</p>
+      <div>
+        <h2 id="h-note">What the AI did, what I changed.</h2>
+        <p class="lede">The build brief, the review and the decisions. The first pass of code was drafted with an AI assistant and then revised in review; both halves are worth showing.</p>
+      </div>
+    </div>
+
+    <div class="fd-note">
+      <div class="fd-note-copy">
+        <p>I set the brief before any code: one screen, two states, one animated element, two haptic moments. The motion rule came from QARIB. The dot travels, lands and stays, one move, no bounce. The palette, type scale and two-step progress bar are mine too. A first deposit is a big moment for a new investor, so the screen had to feel calm before it looked clever.</p>
+        <p>An AI assistant wrote the first pass of the React Native code in Expo, including the layout, styles and Animated values. That pass landed with a spring, fired a haptic on every chip tap, and kept the amounts editable while the deposit was sending.</p>
+        <p>In review I cut the spring for Easing.out(Easing.cubic) over 1.1 seconds, moved haptics to the two places that mean something, locked the amount during sending, added a reduced-motion path that jumps straight to the landed state, and labelled the button, chips and live status for screen readers. Nothing else buzzes, because haptics lose meaning when everything taps back.</p>
+        <p>It does not prove haptic strength on real hardware, Android performance on low-end phones, or how a real brokerage handles a pending deposit. Those are the questions I would bring to engineering.</p>
+        <p class="fd-words">200 words</p>
+      </div>
+
+      <aside class="fd-diff" aria-label="First pass compared with the final build">
+        <h3>First pass</h3>
+        <dl>
+          <dt>Spring landing with a bounce</dt>
+          <dd>Easing.out(Easing.cubic), 1,100 ms. Stops and stays.</dd>
+          <dt>A haptic on every chip tap</dt>
+          <dd>Light impact on Deposit, success notification on landing. Nothing else buzzes.</dd>
+          <dt>Amount editable while sending</dt>
+          <dd>Amount locked. One run at a time. Reset cancels the animation.</dd>
+          <dt>No reduced-motion path</dt>
+          <dd>Reduce Motion jumps straight to the landed state.</dd>
+          <dt>Unlabelled controls</dt>
+          <dd>Roles, labels, selected state and a live status line for screen readers.</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 04 The code ============ -->
+  <section class="section wrap" id="code" aria-labelledby="h-code">
+    <div class="section-head">
+      <p class="num">04</p>
+      <div>
+        <h2 id="h-code">One file, one screen, one font.</h2>
+        <p class="lede">App.js on Expo Snack, SDK 56. Beyond React Native it imports expo-haptics for the two taps and expo-font with @expo-google-fonts/geist for the type. Open the link to read the whole file, run it on web, or scan the QR code with Expo Go to feel the haptics on a phone.</p>
+      </div>
+    </div>
+
+    <div class="fd-code-wrap">
+      <ul class="fd-links">
+        <li><span>Run and read</span><a href="https://snack.expo.dev/280YjfoV9bxt0JVEb_ih4" target="_blank" rel="noopener">snack.expo.dev/280YjfoV9bxt0JVEb_ih4</a></li>
+        <li><span>Source</span><code>App.js</code>, copied to the application pack at <code>snack/App.js</code></li>
+        <li><span>Packages</span><code>expo-haptics ~56.0.3, expo-font ~56.0.7, @expo-google-fonts/geist 0.4.2</code></li>
+        <li><span>In the pack</span>Review notes, how to edit, and what to check on device</li>
+      </ul>
+<pre class="fd-code"><code><span class="k">const</span> deposit = useCallback(() =&gt; {
+  <span class="k">if</span> (phase !== <span class="s">'amount'</span>) <span class="k">return</span>;
+  haptic(<span class="s">'press'</span>);                <span class="c">// native only, light impact</span>
+  setPhase(<span class="s">'sending'</span>);
+  progress.setValue(0);
+  <span class="k">if</span> (reduceMotion) { progress.setValue(1); finish(); <span class="k">return</span>; }
+  Animated.timing(progress, {
+    toValue: 1,
+    duration: 1100,
+    easing: Easing.out(Easing.cubic),  <span class="c">// one move, no bounce</span>
+    useNativeDriver: <span class="k">false</span>,
+  }).start(({ finished }) =&gt; { <span class="k">if</span> (finished) finish(); });
+}, [phase, reduceMotion, progress, finish]);  <span class="c">// finish() fires the success haptic</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ============ 05 Limits and next ============ -->
+  <section class="section wrap" id="limits" aria-labelledby="h-limits">
+    <div class="section-head">
+      <p class="num">05</p>
+      <div>
+        <h2 id="h-limits">What it does not prove, and what is next.</h2>
+        <p class="lede">The edges of a one-screen concept, and the questions I would bring to the team.</p>
+      </div>
+    </div>
+
+    <div class="fd-limits">
+      <div class="fd-limit">
+        <h3>Not proven yet</h3>
+        <ul>
+          <li><b>Haptic strength</b> on real iOS and Android hardware. The browser cannot feel it.</li>
+          <li><b>Android performance</b> on low-end phones with the JS-driven animation.</li>
+          <li><b>Real API states.</b> A brokerage may hold a deposit as pending for minutes or days.</li>
+        </ul>
+      </div>
+      <div class="fd-limit">
+        <h3>What I would design next</h3>
+        <ul>
+          <li><b>The failed deposit.</b> Declined bank, KYC hold, timeout. The happy path is the easy half.</li>
+          <li><b>A custom amount</b> with a keypad, minimums and a clear daily limit.</li>
+          <li><b>Arabic and RTL.</b> The dot should travel right to left, with mirrored type.</li>
+        </ul>
+      </div>
+      <div class="fd-limit">
+        <h3>What I would ask engineering</h3>
+        <ul>
+          <li><b>Motion runtime.</b> Is JS-driven Animated enough, or should this be Reanimated or the native driver?</li>
+          <li><b>Tokens.</b> Mapping the hard-coded palette and type to the real design system.</li>
+          <li><b>State model.</b> Agreeing pending, settled and failed before the UI is built.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fd-next">
+      <a class="fd-btn" href="https://snack.expo.dev/280YjfoV9bxt0JVEb_ih4" target="_blank" rel="noopener">Open in Expo Snack &rarr;</a>
+      <a class="fd-btn fd-ghost" href="../../index.html#concepts">More work &larr;</a>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact" aria-labelledby="h-contact">
+    <p class="num">Contact</p>
+    <p class="contact-role"><strong>Joemar Maribujoc</strong> &middot; Senior Product Designer, UX &amp; UI</p>
+    <h2 id="h-contact">Available On-Site and Hybrid in UAE,<br>and Remote Work Worldwide.<br>Abu Dhabi, GMT+4.</h2>
+    <div class="contact-links">
+      <a href="mailto:joemar.maribujoc@gmail.com">joemar.maribujoc@gmail.com</a>
+      <a href="../../cv.pdf?v=2">CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/joemar-maribujoc-22589598">LinkedIn</a>
+      <a href="../../index.html#concepts">&larr; All work</a>
+    </div>
+    <p class="fine">First deposit is a self-initiated product and React Native concept from 2026, not client work and not affiliated with any bank or broker. The palette is T1 Pine &amp; Lime, built from the public colours on tabadulat.com in December 2026; Tabadulat has not endorsed or commissioned this concept. The first pass of the build was drafted with an AI assistant; the direction, review notes and changes are Joemar's. No real money moves. Game titles and marks belong to their owners. Work shown for portfolio use.</p>
+  </section>
+
+</main>
+
+</body>
+</html>
