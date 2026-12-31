@@ -49,7 +49,11 @@
 
 <header class="site-head">
   <a class="wordmark" href="../../index.html#work" aria-label="Joemar Maribujoc, back to selected work">JM<i class="dot" aria-hidden="true"></i></a>
-  <nav aria-label="Case study sections">
+  <div class="head-actions">
+    <a class="head-back" href="../../index.html#work">← All work</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="study-menu" aria-label="Menu"><span class="menu-bars" aria-hidden="true"></span></button>
+  </div>
+  <nav class="site-menu" id="study-menu" aria-label="Case study sections" hidden>
     <a href="#audit">Audit</a>
     <a href="#journey">Journey</a>
     <a href="#prototype">Wireframe</a>
@@ -57,7 +61,6 @@
     <a href="#measure">Measure</a>
     <a href="#truth">Limits</a>
   </nav>
-  <a class="head-back" href="../../index.html#work">← All work</a>
 </header>
 
 <main id="top">
@@ -454,5 +457,30 @@
 <script src="app.js"></script>
 <script src="journey-hover.js"></script>
 
+<script>
+(function () {
+  var btn = document.querySelector('.site-head .menu-btn[aria-controls]');
+  var menu = btn ? document.getElementById(btn.getAttribute('aria-controls')) : null;
+  if (!btn || !menu) return;
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+  btn.addEventListener('click', function () {
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (btn.getAttribute('aria-expanded') !== 'true') return;
+    if (menu.contains(e.target) || btn.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+})();
+</script>
 </body>
 </html>

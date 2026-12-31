@@ -1,6 +1,42 @@
 "use strict";
 
 /* ============================================================
+   Site menu (hamburger) + art portfolio lightbox. No dependencies.
+   ============================================================ */
+
+(() => {
+  const btn = document.querySelector(".menu-btn[aria-controls]");
+  const menu = btn ? document.getElementById(btn.getAttribute("aria-controls")) : null;
+  if (!btn || !menu) return;
+
+  const setOpen = (open) => {
+    btn.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+  };
+
+  btn.addEventListener("click", () => {
+    setOpen(btn.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (btn.getAttribute("aria-expanded") !== "true") return;
+    if (menu.contains(event.target) || btn.contains(event.target)) return;
+    setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+})();
+
+/* ============================================================
    Art portfolio lightbox. No dependencies.
    ============================================================ */
 
@@ -15,62 +51,64 @@ const nextBtn = document.getElementById("lb-next");
 let index = 0;
 let lastFocus = null;
 
-function show(i) {
-  index = (i + triggers.length) % triggers.length;
-  const trigger = triggers[index];
-  const source = trigger.querySelector("img");
-  img.src = trigger.dataset.full;
-  img.alt = source ? source.alt : "";
-  caption.textContent = trigger.dataset.caption || "";
-}
-
-function open(i) {
-  lastFocus = document.activeElement;
-  show(i);
-  box.hidden = false;
-  document.body.classList.add("lb-open");
-  closeBtn.focus();
-}
-
-function close() {
-  box.hidden = true;
-  document.body.classList.remove("lb-open");
-  img.removeAttribute("src");
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
-}
-
-triggers.forEach((trigger, i) => {
-  trigger.addEventListener("click", () => open(i));
-});
-
-closeBtn.addEventListener("click", close);
-prevBtn.addEventListener("click", () => show(index - 1));
-nextBtn.addEventListener("click", () => show(index + 1));
-
-box.addEventListener("click", (event) => {
-  if (event.target === box) close();
-});
-
-window.addEventListener("keydown", (event) => {
-  if (box.hidden) return;
-
-  if (event.key === "Escape") {
-    event.preventDefault();
-    close();
-  } else if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    show(index - 1);
-  } else if (event.key === "ArrowRight") {
-    event.preventDefault();
-    show(index + 1);
-  } else if (event.key === "Tab") {
-    const focusable = [closeBtn, prevBtn, nextBtn];
-    const current = focusable.indexOf(document.activeElement);
-    if (current === -1) return;
-    event.preventDefault();
-    const next = event.shiftKey
-      ? (current - 1 + focusable.length) % focusable.length
-      : (current + 1) % focusable.length;
-    focusable[next].focus();
+if (box) {
+  function show(i) {
+    index = (i + triggers.length) % triggers.length;
+    const trigger = triggers[index];
+    const source = trigger.querySelector("img");
+    img.src = trigger.dataset.full;
+    img.alt = source ? source.alt : "";
+    caption.textContent = trigger.dataset.caption || "";
   }
-});
+
+  function open(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    box.hidden = false;
+    document.body.classList.add("lb-open");
+    closeBtn.focus();
+  }
+
+  function close() {
+    box.hidden = true;
+    document.body.classList.remove("lb-open");
+    img.removeAttribute("src");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  triggers.forEach((trigger, i) => {
+    trigger.addEventListener("click", () => open(i));
+  });
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => show(index - 1));
+  nextBtn.addEventListener("click", () => show(index + 1));
+
+  box.addEventListener("click", (event) => {
+    if (event.target === box) close();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (box.hidden) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      show(index - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      show(index + 1);
+    } else if (event.key === "Tab") {
+      const focusable = [closeBtn, prevBtn, nextBtn];
+      const current = focusable.indexOf(document.activeElement);
+      if (current === -1) return;
+      event.preventDefault();
+      const next = event.shiftKey
+        ? (current - 1 + focusable.length) % focusable.length
+        : (current + 1) % focusable.length;
+      focusable[next].focus();
+    }
+  });
+}
